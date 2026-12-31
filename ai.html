@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日誌｜AI 客觀新聞 — 文青護眼閱讀版</title>
+
+  <!-- 載入閱讀友善字體：Inter（西文與數字）、Noto Sans TC（現代黑體）、Noto Serif TC（文青書卷明體） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 文青獨立刊物 × 無印低彩度設計語彙：採 RGB CSS 變數，完整相容 Tailwind 透明度與三種護眼主題 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            muji: {
+              paper: 'rgb(var(--c-paper) / <alpha-value>)',
+              surface: 'rgb(var(--c-surface) / <alpha-value>)',
+              stone: 'rgb(var(--c-stone) / <alpha-value>)',
+              soft: 'rgb(var(--c-soft) / <alpha-value>)',
+              line: 'rgb(var(--c-line) / <alpha-value>)',
+              ink: 'rgb(var(--c-ink) / <alpha-value>)',
+              sub: 'rgb(var(--c-sub) / <alpha-value>)',
+              muted: 'rgb(var(--c-muted) / <alpha-value>)',
+              red: 'rgb(var(--c-red) / <alpha-value>)',
+              redsoft: 'rgb(var(--c-redsoft) / <alpha-value>)',
+              wood: 'rgb(var(--c-wood) / <alpha-value>)',
+              sage: 'rgb(var(--c-sage) / <alpha-value>)'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif TC"', '"Georgia"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- 三段式閱讀主題（日紙 / 護眼茶宣 / 夜燈深色）與細緻文青紙張質感 -->
+  <style>
+    :root,
+    html[data-theme="paper"] {
+      --c-paper: 245 241 232;    /* #F5F1E8 溫潤棉紙底 */
+      --c-surface: 252 251 247;  /* #FCFBF7 素白宣紙卡 */
+      --c-stone: 234 227 213;    /* #EAE3D5 暖石色 */
+      --c-soft: 239 235 225;     /* #EFEBE1 淺麻底 */
+      --c-line: 220 212 198;     /* #DCD4C6 細絲分隔線 */
+      --c-ink: 43 40 36;         /* #2B2824 鬆煙墨主字 */
+      --c-sub: 88 82 73;         /* #585249 溫潤副標 */
+      --c-muted: 122 114 102;    /* #7A7266 靜謐註記（提高對比） */
+      --c-red: 138 36 49;        /* #8A2431 篆刻印泥深紅 */
+      --c-redsoft: 242 229 230;  /* #F2E5E6 淡茜紅底 */
+      --c-wood: 111 90 69;       /* #6F5A45 胡桃原木 */
+      --c-sage: 67 87 73;        /* #435749 苔灰綠 */
+      --c-backdrop: rgba(31, 28, 24, 0.42);
+      --paper-grain-alpha: 0.032;
+    }
+
+    html[data-theme="sepia"] {
+      --c-paper: 239 229 209;    /* #EFE5D1 護眼茶宣紙 */
+      --c-surface: 246 239 224;  /* #F6EFE0 暖舊書頁 */
+      --c-stone: 226 212 186;    /* #E2D4BA 淡褐紙邊 */
+      --c-soft: 233 222 200;     /* #E9DEC8 淡茶底 */
+      --c-line: 207 190 162;     /* #CFBEA2 舊書折線 */
+      --c-ink: 53 43 33;         /* #352B21 濃焙墨色 */
+      --c-sub: 91 77 62;         /* #5B4D3E 栗灰文字 */
+      --c-muted: 118 100 81;     /* #766451 茶褐註記 */
+      --c-red: 135 46 42;        /* #872E2A 磚紅印記 */
+      --c-redsoft: 235 217 208;  /* #EBD9D0 淡陶底 */
+      --c-wood: 111 83 54;       /* #6F5336 柚木色 */
+      --c-sage: 70 91 71;        /* #465B47 松苔綠 */
+      --c-backdrop: rgba(38, 29, 20, 0.48);
+      --paper-grain-alpha: 0.04;
+    }
+
+    html[data-theme="dark"] {
+      --c-paper: 26 25 22;       /* #1A1916 夜燈柔炭底 */
+      --c-surface: 36 34 30;     /* #24221E 暖墨書卡 */
+      --c-stone: 50 47 42;       /* #322F2A 岩炭區塊 */
+      --c-soft: 43 41 36;        /* #2B2924 淺炭底 */
+      --c-line: 64 59 52;        /* #403B34 細金灰線 */
+      --c-ink: 232 225 212;      /* #E8E1D4 暖米白字 */
+      --c-sub: 186 176 161;      /* #BAB0A1 霧暖灰字 */
+      --c-muted: 152 143 128;    /* #988F80 靜夜註記 */
+      --c-red: 212 114 124;      /* #D4727C 柔薔薇紅（高對比） */
+      --c-redsoft: 58 36 39;     /* #3A2427 深胭脂底 */
+      --c-wood: 184 155 122;     /* #B89B7A 暖雪松金 */
+      --c-sage: 134 166 141;     /* #86A68D 柔霧苔綠 */
+      --c-backdrop: rgba(8, 7, 6, 0.68);
+      --paper-grain-alpha: 0.025;
+    }
+
+    /* 純 CSS 溫潤紙纖維微光紋理（零外部圖片、零 data URI） */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(rgb(var(--c-ink) / var(--paper-grain-alpha)) 0.6px, transparent 0.6px),
+        radial-gradient(rgb(var(--c-wood) / var(--paper-grain-alpha)) 0.6px, transparent 0.6px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* 彈窗遮罩獨立控制，避免深色模式下誤轉為淺色遮罩 */
+    .modal-backdrop {
+      background-color: var(--c-backdrop);
+    }
+
+    /* 獨立刊物雙細線飾邊 */
+    .editorial-double-rule {
+      border-top: 1px solid rgb(var(--c-ink) / 0.45);
+      border-bottom: 1px solid rgb(var(--c-ink) / 0.16);
+      height: 4px;
+    }
+
+    /* 主題對應表單核取框顏色 */
+    input[type="checkbox"].muji-check {
+      accent-color: rgb(var(--c-red));
+    }
+
+    /* 細緻捲軸（桌面瀏覽舒適度） */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--c-line));
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--c-muted));
+    }
+
+    /* 藏書印章風區域標記 */
+    .seal-badge {
+      letter-spacing: 0.08em;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-muji-paper text-muji-ink font-sans antialiased overflow-x-hidden selection:bg-muji-redsoft selection:text-muji-red">
+
+  <!-- 非阻斷式提示訊息列（取代 alert / confirm） -->
+  <div
+    id="toastBar"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] sm:max-w-md px-5 py-2.5 rounded-full bg-muji-ink text-muji-paper text-xs sm:text-sm tracking-wide shadow-sm border border-muji-ink/20 transition-opacity duration-200"
+  ></div>
+
+  <!-- 頂部極簡導覽列 -->
+  <header class="sticky top-0 z-30 bg-muji-paper/95 backdrop-blur-sm border-b border-muji-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-2 sm:gap-3 h-16">
+        <!-- 品牌識別：篆刻印章 SVG 標記 + 書卷明體標題 -->
+        <button
+          type="button"
+          id="brandHomeBtn"
+          class="flex items-center gap-2.5 text-left rounded-lg py-1.5 pr-2 shrink-0 focus:outline-none focus:ring-2 focus:ring-muji-wood/30"
+          aria-label="回到總覽首頁"
+        >
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-[5px] bg-muji-red text-muji-paper shrink-0">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2.5" y="3" width="11" height="1.5" rx="0.75" fill="currentColor"/>
+              <rect x="2.5" y="7.25" width="8.5" height="1.5" rx="0.75" fill="currentColor"/>
+              <rect x="2.5" y="11.5" width="11" height="1.5" rx="0.75" fill="currentColor" opacity="0.75"/>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-serif text-base sm:text-[17px] font-medium tracking-[0.14em] text-muji-ink">日誌 <span class="text-muji-muted font-sans text-xs font-normal tracking-normal">· 客觀閱報</span></span>
+            <span class="hidden sm:block text-[10px] tracking-[0.18em] text-muji-muted">AI 每日整理｜留白與查證</span>
+          </span>
+        </button>
+
+        <!-- 桌面版分區導覽頁籤 -->
+        <nav aria-label="主要瀏覽分區" class="hidden lg:flex items-center gap-0.5 bg-muji-soft p-1 rounded-lg border border-muji-line/80">
+          <button type="button" data-view="overview" class="nav-tab px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">總覽</button>
+          <button type="button" data-view="taiwan" class="nav-tab px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">臺灣新聞</button>
+          <button type="button" data-view="international" class="nav-tab px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">國際新聞</button>
+          <button type="button" data-view="compare" class="nav-tab px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">專題比較</button>
+          <button type="button" data-view="timeline" class="nav-tab px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">法案追蹤</button>
+          <button type="button" data-view="bookmarks" class="nav-tab inline-flex items-center gap-1 px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">
+            <span>收藏</span>
+            <span id="navBookmarkCount" class="hidden text-[10px] tabular-nums px-1.5 py-0.2 rounded-full bg-muji-redsoft text-muji-red">0</span>
+          </button>
+        </nav>
+
+        <!-- 右側護眼、字級與工具按鈕 -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- 三段式護眼／夜間閱讀模式按鈕 -->
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs tracking-wide rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:border-muji-wood hover:text-muji-ink transition-colors"
+            title="切換閱讀模式：日紙 / 護眼茶宣 / 夜燈深色"
+            aria-label="切換閱讀護眼模式"
+          >
+            <span id="themeToggleIcon" class="inline-flex items-center" aria-hidden="true"></span>
+            <span id="themeToggleLabel" class="hidden sm:inline">日紙</span>
+          </button>
+
+          <!-- 字級切換（提升閱讀舒適度） -->
+          <div class="hidden sm:flex items-center border border-muji-line rounded-lg bg-muji-surface p-0.5" role="group" aria-label="閱讀字級調整">
+            <button type="button" data-font-size="sm" class="font-size-btn px-2 py-1 text-[11px] rounded-md transition-colors" title="標準偏小">小</button>
+            <button type="button" data-font-size="md" class="font-size-btn px-2 py-1 text-xs rounded-md transition-colors" title="標準閱讀字級">中</button>
+            <button type="button" data-font-size="lg" class="font-size-btn px-2 py-1 text-xs rounded-md transition-colors" title="放大護眼字級">大</button>
+          </div>
+
+          <button
+            type="button"
+            id="openAuditBtn"
+            class="hidden sm:inline-flex px-2.5 sm:px-3 py-2 text-xs tracking-wide rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:border-muji-wood hover:text-muji-ink transition-colors"
+          >
+            審查工具
+          </button>
+
+          <button
+            type="button"
+            id="openSettingsBtn"
+            class="relative px-2.5 sm:px-3 py-2 text-xs tracking-wide rounded-lg border border-muji-line bg-muji-surface text-muji-ink hover:border-muji-wood transition-colors"
+          >
+            <span>設定</span>
+            <span id="subActiveDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-muji-red border-2 border-muji-paper"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機／平板版分區導覽頁籤 -->
+      <nav aria-label="行動版瀏覽分區" class="flex lg:hidden items-center gap-1 pb-2.5 overflow-x-auto">
+        <button type="button" data-view="overview" class="nav-tab whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">總覽</button>
+        <button type="button" data-view="taiwan" class="nav-tab whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">臺灣</button>
+        <button type="button" data-view="international" class="nav-tab whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">國際</button>
+        <button type="button" data-view="compare" class="nav-tab whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">比較</button>
+        <button type="button" data-view="timeline" class="nav-tab whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">法案</button>
+        <button type="button" data-view="bookmarks" class="nav-tab inline-flex items-center gap-1 whitespace-nowrap px-3 py-1.5 text-xs tracking-wider rounded-md border border-transparent transition-colors">
+          <span>收藏</span>
+          <span id="mobileNavBookmarkCount" class="hidden text-[10px] tabular-nums px-1.5 rounded-full bg-muji-redsoft text-muji-red">0</span>
+        </button>
+        <button type="button" id="mobileFontCycleBtn" class="ml-auto whitespace-nowrap px-2.5 py-1.5 text-[11px] rounded-md border border-muji-line bg-muji-surface text-muji-sub sm:hidden">字級：中</button>
+        <button type="button" id="mobileAuditBtn" class="whitespace-nowrap px-2.5 py-1.5 text-[11px] rounded-md border border-muji-line bg-muji-surface text-muji-sub sm:hidden">審查</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-11 space-y-8 sm:space-y-10">
+
+    <!-- 每日維護靜謐刊頭資訊列 -->
+    <section aria-label="每日維護資訊" class="space-y-4">
+      <div class="editorial-double-rule" aria-hidden="true"></div>
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pt-1 pb-5 border-b border-muji-line">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-muji-muted tracking-[0.14em]">
+            <span class="font-serif italic text-muji-wood">VOL. 01</span>
+            <span aria-hidden="true">·</span>
+            <span id="metaDate" class="tabular-nums">2026-12-31</span>
+            <span aria-hidden="true">·</span>
+            <span id="metaSourceMode" class="px-2 py-0.5 rounded bg-muji-stone text-muji-sub tracking-normal">離線示範資料</span>
+            <span aria-hidden="true">·</span>
+            <span id="metaCounts" class="tabular-nums">臺灣 2 則 · 國際 3 則</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-[28px] font-medium tracking-[0.1em] text-muji-ink leading-snug">
+            今日重大公共議題客觀整理
+          </h1>
+          <p class="text-xs sm:text-sm text-muji-sub leading-relaxed max-w-2xl">
+            褪去煽動與情緒修飾，靜靜並列已確認事實、各方主張、國際討論與他國施行現況，陪你慢讀每一則重要變化。
+          </p>
+        </div>
+
+        <!-- 右側極簡品質與閱讀進度數據 -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-right shrink-0">
+          <div>
+            <div class="text-[10px] text-muji-muted tracking-widest">平均客觀性</div>
+            <div id="metaAvgObj" class="font-serif text-lg sm:text-xl font-medium text-muji-ink tabular-nums">100</div>
+          </div>
+          <div class="w-px h-7 bg-muji-line" aria-hidden="true"></div>
+          <div>
+            <div class="text-[10px] text-muji-muted tracking-widest">平均影響力</div>
+            <div id="metaAvgImpact" class="font-serif text-lg sm:text-xl font-medium text-muji-ink tabular-nums">87.4</div>
+          </div>
+          <div class="w-px h-7 bg-muji-line" aria-hidden="true"></div>
+          <div>
+            <div class="text-[10px] text-muji-muted tracking-widest">閱讀紀錄</div>
+            <div id="metaReadProgress" class="font-serif text-lg sm:text-xl font-medium text-muji-ink tabular-nums">0/5</div>
+          </div>
+          <div class="hidden sm:block w-px h-7 bg-muji-line" aria-hidden="true"></div>
+          <div class="hidden sm:block">
+            <div class="text-[10px] text-muji-muted tracking-widest">熱門門檻</div>
+            <div id="metaHotThreshold" class="font-serif text-lg sm:text-xl font-medium text-muji-ink tabular-nums">10,678</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 檢索與分類標籤控制區 -->
+    <section id="filterControlSection" aria-label="檢索與分類篩選" class="space-y-4">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-2.5 sm:gap-3">
+        <!-- 關鍵字輸入框 -->
+        <div class="col-span-2 md:col-span-4 relative">
+          <svg class="w-4 h-4 text-muji-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="檢索議題、立委、國家或關鍵字..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-muji-surface border border-muji-line rounded-lg text-muji-ink placeholder:text-muji-muted focus:outline-none focus:border-muji-wood transition-colors"
+          >
+          <button
+            type="button"
+            id="clearSearchBtn"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-xs text-muji-muted hover:text-muji-ink rounded-md"
+            aria-label="清除檢索"
+          >✕</button>
+        </div>
+
+        <!-- 檢索欄位 -->
+        <div class="col-span-1 md:col-span-2">
+          <select
+            id="searchFieldsSelect"
+            aria-label="選擇檢索欄位"
+            class="w-full py-2.5 px-3 text-xs sm:text-[13px] bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood"
+          >
+            <option value="all">全部欄位</option>
+            <option value="title">標題與類別</option>
+            <option value="stakeholders">各方立場</option>
+            <option value="countries">國際與各國</option>
+            <option value="facts">事實與影響</option>
+          </select>
+        </div>
+
+        <!-- 比對模式 -->
+        <div class="col-span-1 md:col-span-2">
+          <select
+            id="searchModeSelect"
+            aria-label="多關鍵字比對模式"
+            class="w-full py-2.5 px-3 text-xs sm:text-[13px] bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood"
+          >
+            <option value="any">任一詞 (OR)</option>
+            <option value="all">全符合 (AND)</option>
+          </select>
+        </div>
+
+        <!-- 閱讀狀態篩選 -->
+        <div class="col-span-1 md:col-span-2">
+          <select
+            id="readFilterSelect"
+            aria-label="閱讀狀態篩選"
+            class="w-full py-2.5 px-3 text-xs sm:text-[13px] bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood"
+          >
+            <option value="all">全部閱讀狀態</option>
+            <option value="unread">僅顯示未讀</option>
+            <option value="read">僅顯示已讀</option>
+          </select>
+        </div>
+
+        <!-- 排序依據 -->
+        <div class="col-span-1 md:col-span-2">
+          <select
+            id="sortBySelect"
+            aria-label="排序依據"
+            class="w-full py-2.5 px-3 text-xs sm:text-[13px] bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood"
+          >
+            <option value="impact">依影響力排序</option>
+            <option value="views">依點閱數排序</option>
+            <option value="objectivity">依客觀性排序</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 分類標籤篩選列 -->
+      <div class="flex flex-col sm:flex-row sm:items-start gap-2.5">
+        <span class="text-[11px] tracking-[0.18em] text-muji-muted pt-1.5 shrink-0">分類標籤</span>
+        <div id="tagFilterBar" class="flex flex-wrap items-center gap-2 flex-1"></div>
+      </div>
+
+      <!-- 目前篩選與訂閱狀態提示 -->
+      <div id="activeFilterNotice" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-lg bg-muji-soft border border-muji-line text-xs text-muji-sub">
+        <span id="activeFilterText"></span>
+        <button type="button" id="resetAllFiltersBtn" class="text-muji-red hover:underline underline-offset-4">重設篩選條件</button>
+      </div>
+    </section>
+
+    <!-- 動態主內容渲染區（總覽 / 臺灣 / 國際 / 專題比較 / 法案追蹤 / 收藏書籤） -->
+    <div id="mainContentArea" class="space-y-10"></div>
+  </main>
+
+  <!-- 頁尾：文青刊尾題記與快速資料動作 -->
+  <footer class="border-t border-muji-line mt-16 bg-muji-soft/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-9 space-y-5">
+      <p class="font-serif italic text-xs sm:text-sm text-muji-wood tracking-[0.12em]">
+        「在喧囂的資訊裡，保留一段安靜思考的留白。」
+      </p>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muji-muted pt-3 border-t border-muji-line/80">
+        <div class="space-y-1">
+          <p class="text-muji-sub tracking-wide">日誌 · AI 客觀新聞維護與分析系統（人工智慧運用期末專題）</p>
+          <p id="footerSchedule" class="tabular-nums">下次預計自動維護：2027-01-01 07:00:00｜文青護眼紙質排版</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="footerCompareBtn" class="px-3 py-1.5 rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink hover:border-muji-wood transition-colors">
+            專題左右比較
+          </button>
+          <label class="cursor-pointer px-3 py-1.5 rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink hover:border-muji-wood transition-colors">
+            <span>匯入 JSON 資料</span>
+            <input id="footerImportInput" type="file" accept=".json,application/json" class="hidden">
+          </label>
+          <button type="button" id="footerOpenSettingsBtn" class="px-3 py-1.5 rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink hover:border-muji-wood transition-colors">
+            訂閱與偏好
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- 彈窗 1：無干擾單篇完整閱讀頁面（含閱讀進度條、書籤、已讀與延伸閱讀） -->
+  <!-- ====================================================================== -->
+  <div
+    id="articleModal"
+    class="modal-backdrop fixed inset-0 z-40 hidden backdrop-blur-[2px] overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="新聞完整客觀分析"
+  >
+    <div class="min-h-full px-3 sm:px-6 py-6 sm:py-10 flex items-start justify-center">
+      <article class="w-full max-w-3xl bg-muji-paper border border-muji-line rounded-xl overflow-hidden">
+        <!-- 閱讀列固定操作列 -->
+        <div class="sticky top-0 z-10 bg-muji-paper/95 backdrop-blur-sm border-b border-muji-line">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-3">
+            <button
+              type="button"
+              id="closeArticleBtn"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs tracking-wide text-muji-sub hover:text-muji-ink rounded-md hover:bg-muji-stone/70 transition-colors"
+            >
+              <span aria-hidden="true">←</span>
+              <span>返回列表</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                id="toggleArticleBookmarkBtn"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-md border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors"
+              >
+                <span aria-hidden="true">☆</span>
+                <span>收藏</span>
+              </button>
+
+              <button
+                type="button"
+                id="toggleArticleReadBtn"
+                class="px-2.5 py-1.5 text-xs rounded-md border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors"
+              >
+                標為未讀
+              </button>
+
+              <button
+                type="button"
+                id="compareFromArticleBtn"
+                class="px-2.5 py-1.5 text-xs rounded-md border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors"
+              >
+                並排比較
+              </button>
+
+              <!-- 字體風格切換（明體 / 黑體） -->
+              <button
+                type="button"
+                id="toggleSerifBtn"
+                class="px-2.5 py-1.5 text-xs rounded-md border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors"
+                title="切換明體或黑體閱讀"
+              >
+                字體：明體
+              </button>
+
+              <!-- 閱讀器字級調整 -->
+              <div class="flex items-center border border-muji-line rounded-md bg-muji-surface p-0.5">
+                <button type="button" data-font-size="sm" class="font-size-btn px-2 py-1 text-[11px] rounded transition-colors">小</button>
+                <button type="button" data-font-size="md" class="font-size-btn px-2 py-1 text-xs rounded transition-colors">中</button>
+                <button type="button" data-font-size="lg" class="font-size-btn px-2 py-1 text-xs rounded transition-colors">大</button>
+              </div>
+
+              <button
+                type="button"
+                id="copySummaryBtn"
+                class="px-2.5 py-1.5 text-xs rounded-md border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors"
+              >
+                複製摘要
+              </button>
+            </div>
+          </div>
+          <!-- 細緻閱讀進度條 -->
+          <div class="w-full h-[2px] bg-muji-line/50">
+            <div id="articleReadProgress" class="h-full bg-muji-red transition-[width] duration-100" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- 動態注入的單篇文章內容 -->
+        <div id="articleModalBody" class="px-5 sm:px-10 py-8 sm:py-10 space-y-8 bg-muji-surface"></div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 彈窗 2：護眼閱讀模式、自訂關注訂閱與資料管理 -->
+  <!-- ====================================================================== -->
+  <div
+    id="settingsModal"
+    class="modal-backdrop fixed inset-0 z-40 hidden backdrop-blur-[2px] overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="閱讀模式與訂閱設定"
+  >
+    <div class="min-h-full px-4 py-8 flex items-center justify-center">
+      <div class="w-full max-w-xl bg-muji-paper border border-muji-line rounded-xl overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-muji-line bg-muji-surface">
+          <div>
+            <h2 class="font-serif text-base font-medium tracking-wider text-muji-ink">閱讀模式、訂閱與資料設定</h2>
+            <p class="text-[11px] text-muji-muted mt-0.5">所有偏好、書籤與已讀狀態僅儲存於本機瀏覽器。</p>
+          </div>
+          <button type="button" id="closeSettingsBtn" class="px-2 py-1 text-sm text-muji-muted hover:text-muji-ink rounded-md" aria-label="關閉設定">✕</button>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- 三段式護眼閱讀主題切換 -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-medium tracking-wider text-muji-sub">護眼閱讀紙張模式</div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-theme-option="paper" class="theme-option-btn p-3 rounded-lg border border-muji-line text-left transition-colors bg-[#F5F1E8] text-[#2B2824]">
+                <div class="text-xs font-medium tracking-wider">日紙</div>
+                <div class="text-[10px] opacity-70 mt-0.5">溫潤棉白</div>
+              </button>
+              <button type="button" data-theme-option="sepia" class="theme-option-btn p-3 rounded-lg border border-muji-line text-left transition-colors bg-[#EFE5D1] text-[#352B21]">
+                <div class="text-xs font-medium tracking-wider">護眼茶宣</div>
+                <div class="text-[10px] opacity-70 mt-0.5">降藍光暖黃</div>
+              </button>
+              <button type="button" data-theme-option="dark" class="theme-option-btn p-3 rounded-lg border border-muji-line text-left transition-colors bg-[#1A1916] text-[#E8E1D4]">
+                <div class="text-xs font-medium tracking-wider">夜燈深色</div>
+                <div class="text-[10px] opacity-70 mt-0.5">柔炭低眩光</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- 僅看訂閱切換 -->
+          <label class="flex items-center justify-between gap-4 p-3.5 rounded-lg bg-muji-surface border border-muji-line cursor-pointer">
+            <div>
+              <div class="text-sm font-medium text-muji-ink">僅顯示符合訂閱的新聞</div>
+              <div class="text-xs text-muji-muted mt-0.5">開啟後將隱藏未命中任何關注議題或類別的項目</div>
+            </div>
+            <input id="onlySubscribedToggle" type="checkbox" class="muji-check w-4 h-4 rounded">
+          </label>
+
+          <!-- 關注關鍵字 -->
+          <div class="space-y-2.5">
+            <label for="addTopicInput" class="block text-xs font-medium tracking-wider text-muji-sub">關注議題關鍵字</label>
+            <div class="flex gap-2">
+              <input
+                id="addTopicInput"
+                type="text"
+                placeholder="例如：代理孕母、聯合國、高齡"
+                class="flex-1 px-3 py-2 text-sm bg-muji-surface border border-muji-line rounded-lg focus:outline-none focus:border-muji-wood"
+              >
+              <button type="button" id="addTopicBtn" class="px-4 py-2 text-xs tracking-wider rounded-lg bg-muji-ink text-muji-paper hover:bg-muji-ink/90 transition-colors">新增</button>
+            </div>
+            <div id="subscribedTopicsList" class="flex flex-wrap gap-2 min-h-[28px]"></div>
+          </div>
+
+          <!-- 關注類別 -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-medium tracking-wider text-muji-sub">關注新聞類別（點擊切換）</div>
+            <div id="subscribedCategoriesList" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- 排除關鍵字 -->
+          <div class="space-y-2.5">
+            <label for="addExcludeInput" class="block text-xs font-medium tracking-wider text-muji-sub">排除關鍵字（優先於關注條件）</label>
+            <div class="flex gap-2">
+              <input
+                id="addExcludeInput"
+                type="text"
+                placeholder="例如：換囚"
+                class="flex-1 px-3 py-2 text-sm bg-muji-surface border border-muji-line rounded-lg focus:outline-none focus:border-muji-wood"
+              >
+              <button type="button" id="addExcludeBtn" class="px-4 py-2 text-xs tracking-wider rounded-lg border border-muji-line bg-muji-surface text-muji-ink hover:border-muji-wood transition-colors">加入排除</button>
+            </div>
+            <div id="excludedKeywordsList" class="flex flex-wrap gap-2 min-h-[28px]"></div>
+          </div>
+
+          <!-- 與 Python 後端 JSON 連動 & 重設工具 -->
+          <div class="pt-4 border-t border-muji-line space-y-3">
+            <div class="text-xs font-medium tracking-wider text-muji-sub">資料連動與閱讀紀錄管理</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-ink hover:border-muji-wood transition-colors">
+                <span>匯入 daily_news_data.json</span>
+                <input id="settingsImportInput" type="file" accept=".json,application/json" class="hidden">
+              </label>
+              <button type="button" id="restoreDefaultDataBtn" class="hidden px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors">還原示範資料</button>
+              <button type="button" id="resetViewsBtn" class="px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors">重設點閱</button>
+              <button type="button" id="resetReadBtn" class="px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors">重設已讀</button>
+              <button type="button" id="clearBookmarksBtn" class="px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-red hover:bg-muji-redsoft transition-colors">清空書籤</button>
+              <button type="button" id="clearSubsBtn" class="px-3 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-red hover:bg-muji-redsoft transition-colors">清空訂閱</button>
+            </div>
+            <p class="text-[11px] text-muji-muted leading-relaxed">
+              提示：執行 <code class="px-1 py-0.5 rounded bg-muji-stone text-muji-ink">python ai_news_engine.py</code> 後，可將 <code class="px-1 py-0.5 rounded bg-muji-stone text-muji-ink">output/daily_news_data.json</code> 直接匯入此網頁，即時套用同一套文青閱讀介面。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 彈窗 3：煽動性語氣與客觀性審查示範工具 -->
+  <!-- ====================================================================== -->
+  <div
+    id="auditModal"
+    class="modal-backdrop fixed inset-0 z-40 hidden backdrop-blur-[2px] overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-label="客觀性與煽動語氣審查工具"
+  >
+    <div class="min-h-full px-4 py-8 flex items-center justify-center">
+      <div class="w-full max-w-xl bg-muji-paper border border-muji-line rounded-xl overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-muji-line bg-muji-surface">
+          <div>
+            <h2 class="text-base font-medium tracking-wider text-muji-ink">客觀性與煽動語氣審查</h2>
+            <p class="text-[11px] text-muji-muted mt-0.5">對應後端 ObjectivityAuditor 規則，協助識別情緒帶風向用語。</p>
+          </div>
+          <button type="button" id="closeAuditBtn" class="px-2 py-1 text-sm text-muji-muted hover:text-muji-ink rounded-md" aria-label="關閉審查工具">✕</button>
+        </div>
+
+        <div class="p-6 space-y-4">
+          <div class="space-y-1.5">
+            <label for="auditTitleInput" class="block text-xs font-medium tracking-wider text-muji-sub">新聞標題</label>
+            <input
+              id="auditTitleInput"
+              type="text"
+              placeholder="貼上欲檢查的新聞標題..."
+              class="w-full px-3 py-2 text-sm bg-muji-surface border border-muji-line rounded-lg focus:outline-none focus:border-muji-wood"
+            >
+          </div>
+          <div class="space-y-1.5">
+            <label for="auditBodyInput" class="block text-xs font-medium tracking-wider text-muji-sub">新聞摘要或內文</label>
+            <textarea
+              id="auditBodyInput"
+              rows="3"
+              placeholder="貼上新聞段落..."
+              class="w-full px-3 py-2 text-sm bg-muji-surface border border-muji-line rounded-lg focus:outline-none focus:border-muji-wood leading-relaxed"
+            ></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-muji-sub">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="auditHasMulti" type="checkbox" class="muji-check">
+              <span>包含多方（≥2 組）立場</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input id="auditHasSource" type="checkbox" class="muji-check">
+              <span>附有可查證資料來源</span>
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button type="button" id="runAuditBtn" class="px-4 py-2 text-xs tracking-wider rounded-lg bg-muji-ink text-muji-paper hover:bg-muji-ink/90 transition-colors">執行客觀審查</button>
+            <button type="button" id="loadBiasSampleBtn" class="px-3.5 py-2 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors">載入煽動示範</button>
+          </div>
+
+          <div id="auditResultBox" class="hidden mt-3 p-4 rounded-lg bg-muji-surface border border-muji-line space-y-3 text-sm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心資料與互動邏輯（完整對應 ai_news_engine.py 之模組規則） -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. 內建結構化示範資料（與 ai_news_engine.py 同步）
+      // =========================================================================
+      const DEFAULT_DATASET_META = {
+        project_name: 'AI 客觀新聞維護與分析系統',
+        report_date: '2026-12-31',
+        generated_at: '2026-12-31 16:54:00',
+        next_scheduled_maintenance: '2027-01-01 07:00:00',
+        execution_mode: 'demo_sample',
+        source_label: '離線示範資料',
+        hot_top_k: 3
+      };
+
+      const DEFAULT_ARTICLES = [
+        {
+          news_id: 'TW-20261230-001',
+          region: 'taiwan',
+          category: '法規與人權',
+          title: '立法院聯席審查《人工生殖法》修正草案，是否納入代理孕母條文再掀議程攻防',
+          published_date: '2026-12-30',
+          source_mode: 'verified_sample',
+          verified_facts: '2026 年 12 月 30 日，立法院社會福利及衛生環境委員會與司法及法制委員會聯席審查《人工生殖法》修正草案等案。衛環委員會曾於 7 月 16 日表決僅審查不涉及代理孕母之版本；本次聯席會中，國民黨與民眾黨立委以 9 票贊成、0 票反對通過變更議程，決議將包含代理孕母條文之草案納入共 21 案併審。最終會議主席、民進黨立委王正旭宣布本案仍需社會溝通凝聚共識，先行散會並擇期再審。另行政院於 2025 年 12 月通過之修法草案，擬將適用對象擴大至年滿 18 歲單身女性與已登記女同性配偶，但將代理孕母議題暫行脫鉤處理。',
+          impact_score: 95,
+          impact_level: '極高',
+          objective_impact_summary: '此修法結果將直接決定臺灣未來生育科技之合法使用範圍：若維持脫鉤，單身女性與女同性配偶有望率先透過自有卵子與子宮合法使用人工生殖，但無子宮或因病無法自行懷孕者仍無國內合法管道；若併案納入代理孕母，則需同步建立醫療風險揭露、契約公平性、親權歸屬、兒童最佳利益與防範商業剝削等完整監管配套。目前程序暫緩，代表相關制度短期內仍維持 2007 年《人工生殖法》現行框架。',
+          stakeholder_positions: [
+            {
+              actor: '陳昭姿（民眾黨立法委員）',
+              role_or_party: '立法委員／長期倡議代孕法制化',
+              stance: '主張納入併審並推動法制化',
+              core_argument: '主張修法不應將代理孕母永久排除，要求透過議事程序將含代孕條文版本納入併案討論。',
+              key_basis: '強調部分因醫學因素無子宮之家庭具有實際生育需求，且黨團草案設有年齡門檻、無償利他原則與相關保障機制。'
+            },
+            {
+              actor: '王正旭、黃捷、林月琴（民進黨立法委員）',
+              role_or_party: '執政黨立法委員／衛環與司委會成員',
+              stance: '主張先脫鉤處理、持續社會溝通',
+              core_argument: '指出代理孕母涉及第三人身體健康風險與高度倫理爭議，不宜在缺乏社會共識前倉促併案強推。',
+              key_basis: '呼籲優先通過已有共識之單身女性與女同性配偶條文，避免爭議條文拖慢整體修法進程。'
+            },
+            {
+              actor: '國民黨籍聯席會議立委',
+              role_or_party: '在野黨立法委員',
+              stance: '支持變更議程併案審查',
+              core_argument: '於聯席會中與民眾黨合作表決變更議程，使含有代理孕母條文之修正案進入委員會實質討論範圍。',
+              key_basis: '程序上主張所有提案版本皆應併列檢視與辯論（個別委員對最終條文之細部立場仍待委員會逐條審查時釐清）。'
+            },
+            {
+              actor: '民間司改會性別小組及婦兒權益團體',
+              role_or_party: '公民社會與法律監督團體',
+              stance: '警示草案保障漏洞與風險評估不足',
+              core_argument: '指出現行代孕修正版本存在多項法制風險，建議審慎評估並完善母法規範，而非僅依賴定型化契約。',
+              key_basis: '提出四項爭點：（1）代理孕母與居間服務機構間之法律關係與費用界線未明；（2）定型化契約易陷資訊不對稱，且欠缺臺灣本土妊娠風險數據；（3）諮詢人員資格與評估標準採空白授權交由行政命令訂定；（4）若委託方要求中止妊娠但代理孕母意願相反時缺乏明確規範。'
+            }
+          ],
+          global_discussions: [
+            '身體商品化與剝削疑慮：《歐盟基本權利憲章》第 3 條及《奧維耶多公約》第 21 條皆明文禁止將人體及其部位作為謀取經濟利益之來源，影響歐洲多數國家全面禁止商業代孕。',
+            '兒童最佳利益與親子身分認定：國際法學界高度關注跨境代孕所衍生之出生證明效力、公民權延宕、以及子女日後查詢身世資訊之權利。',
+            '近年國際政策呈現『收緊趨勢』：過去多個接受跨國商業代孕的國家陸續限縮資格或全面關閉，使跨境家庭轉向少數具成熟司法裁定機制之法域。'
+          ],
+          international_comparisons: [
+            { country_or_region: '美國（依州別立法）', legal_status: '逾 25 州允許商業代孕', key_rules: '加州、內華達等州採出生前命令（Pre-birth Order）確立委託父母親權，契約與法律程序成熟。', recent_note: '總費用普遍落在 10 萬至 18 萬美元以上，無聯邦統一法規，仍須依各州法判斷。' },
+            { country_or_region: '英國 / 加拿大 / 澳洲', legal_status: '僅允許利他型代孕（禁止商業報酬）', key_rules: '僅得報銷有單據之合理必要醫療與生活支出，強調前置心理、法律諮詢及多層次評估。', recent_note: '英國現行制度限公民與永久居民；澳洲部分州甚至對赴海外商業代孕訂有刑罰規定。' },
+            { country_or_region: '喬治亞（Georgia）', legal_status: '已通過全面禁止', key_rules: '2026 年 12 月 10 日國會通過法案，全面禁止本國與外國人啟動新的代孕方案。', recent_note: '過渡期內，既有已公證合約仍可於 2027 年 6 月 1 日前完成胚胎植入。' },
+            { country_or_region: '印度 / 泰國', legal_status: '關閉外國人商業代孕', key_rules: '印度自 2021 年修法僅限本國已婚公民之親屬利他型；泰國亦限本國籍已婚夫妻。', recent_note: '過去曾為國際代孕熱點，後因剝削與跨境爭議全面收緊。' },
+            { country_or_region: '日本 / 中國大陸 / 新加坡', legal_status: '禁止或無合法執行機制', key_rules: '皆不允許商業代孕；日本醫療機構不提供商業代孕服務，中國大陸明令禁止醫療機構實施。', recent_note: '東亞與東南亞主要法域目前對代孕多採禁止態度。' },
+            { country_or_region: '法國 / 德國 / 西班牙 / 義大利', legal_status: '禁止代孕（契約無效）', key_rules: '多數歐陸國家認定代孕契約自始無效，並以分娩者為法定母親。', recent_note: '義大利更於 2024 年立法將代孕禁令範圍延伸至國民赴海外進行之安排。' }
+          ],
+          sources: [
+            '中央社／聯合新聞網：藍白聯手變更議程《人工生殖法》審查重新納入代理孕母版本（2026-12-30）',
+            '自由時報：人工生殖法委員會攻防相關報導（2026-12-30）',
+            '民間司法改革基金會性別小組：代理孕母草案爭議解析（2026-06-23）',
+            'ProIVF／Pogotowie 2026 國際代孕法規彙整報告'
+          ],
+          uncertainty_notes: [
+            '本案尚未完成委員會逐條審查與院會三讀，後續排審時間與最終條文版本仍待立法院公告。',
+            '民間問卷調查數據因非官方隨機抽樣民調，解讀社會民意時宜併行參考多元來源。'
+          ],
+          related_news_ids: ['INT-20261210-003'],
+          view_count: 18420,
+          timeline_events: [
+            { date: '2007', stage: '現行母法', title: '《人工生殖法》現行框架確立', detail: '現行法規框架運作至今，目前並未開放代理孕母制度。', status: 'completed' },
+            { date: '2025-12', stage: '行政提案', title: '行政院通過修正草案（代孕暫行脫鉤）', detail: '擬將人工生殖適用對象擴大至年滿 18 歲單身女性與已登記女同性配偶，代理孕母議題暫行脫鉤處理。', status: 'completed' },
+            { date: '2026-07-16', stage: '委員會表決', title: '衛環委員會表決僅審查非代孕版本', detail: '先前委員會會議曾決議優先處理不涉及代理孕母條文之修正版本。', status: 'completed' },
+            { date: '2026-12-30', stage: '聯席審查', title: '變更議程併審 21 案後宣布擇期再審', detail: '國民黨與民眾黨立委以 9 票贊成、0 票反對通過變更議程納入含代孕草案；主席王正旭以需社會溝通凝聚共識宣布散會。', status: 'paused' },
+            { date: '待排審', stage: '後續程序', title: '委員會逐條審查、協商與院會二三讀', detail: '須待立法院公布下次聯席會議時程，方可進行實質條文檢視與表決。', status: 'upcoming' }
+          ],
+          bill_progress: {
+            bill_name: '《人工生殖法》修正草案（含代理孕母併案攻防）',
+            jurisdiction: '臺灣（立法院衛環／司委會聯席）',
+            current_stage: '聯席委員會審查（已併審 21 案，目前暫緩擇期再審）',
+            stage_index: 3,
+            stages: ['草案擬定', '行政院／提案', '委員會審查', '黨團協商', '院會二三讀', '公告施行'],
+            progress_percent: 42,
+            next_milestone: '待立法院公告下次聯席會議排審日期，釐清脫鉤與併案之逐條審查方向。'
+          }
+        },
+        {
+          news_id: 'TW-20261231-002',
+          region: 'taiwan',
+          category: '交通與民生',
+          title: '交通部駕照管理與高齡換照新制正式實施：違規肇事長者須自費駕訓、路考增無號誌路口',
+          published_date: '2026-12-31',
+          source_mode: 'verified_sample',
+          verified_facts: '交通部公路局自 2026 年 12 月 31 日起正式實施三項駕照管理新制：（1）年滿 75 歲且有特定違規致肇事紀錄者，換照前須自費完成學科與術科各 1 小時駕訓（整體期間不少於 1 天，術科採一對一指導）；（2）小型車路考新增『無號誌路口』考驗，未依規定減速、停讓行人或越線一次扣 32 分；（3）小型車道路考驗改採雙路線隨機抽考。另依 2026 年 5 月 31 日已上路之分齡制度，定期換照年齡已下修至 70 歲（70 至 74 歲須體檢與講習；75 歲以上另須認知功能測驗或證明），且年滿 70 歲自願繳回駕照者，持敬老卡搭乘適用大眾運輸可享 50% 車資回饋（每月上限 1,500 元，最長 24 個月）。',
+          impact_score: 84,
+          impact_level: '高',
+          objective_impact_summary: '政策同時影響高齡駕駛人、新手考生與整體用路安全。短期內可預期部分高齡駕駛與駕訓班需適應自費課程與雙路線訓練成本；中長期則檢視是否能有效降低占整體交通事故約六成之交岔路口事故比例，並帶動偏鄉長者公共運輸替代需求。',
+          stakeholder_positions: [
+            { actor: '交通部公路局', role_or_party: '政策主管機關', stance: '推動分齡風險管理與考照改革', core_argument: '藉由強化路權判斷訓練與違規肇事者再教育，降低高風險路口事故並兼顧長者安全出行。', key_basis: '依據警政署統計，交岔路口事故約占整體交通事故六成；並提供敬老卡回饋鼓勵適時轉乘大眾運輸。' },
+            { actor: '高齡駕駛與移動權關注視角', role_or_party: '受影響族群與公共運輸觀察', stance: '關注偏鄉替代交通與額外負擔', core_argument: '支持提升交通安全，但呼籲主管機關留意非都會區大眾運輸不足問題，避免自費訓練對經濟弱勢長者形成門檻。', key_basis: '敬老卡回饋措施在大眾運輸密集區較具誘因，偏鄉地區長者仍高度依賴私人載具就醫與採買。' }
+          ],
+          global_discussions: [
+            '高齡化社會普遍面臨『道路公共安全』與『高齡者獨立行動權』之政策平衡難題。',
+            '多國透過分齡體檢、認知測驗、限制夜間或高速公路駕駛之『條件式駕照』取代一刀切全面禁駕。'
+          ],
+          international_comparisons: [
+            { country_or_region: '日本（參考制度方向）', legal_status: '高齡駕駛分齡講習與認知檢查', key_rules: '依年齡分級實施講習、認知機能檢查與違規後實車技能測試（詳細年齡門檻以當地最新法規為準）。', recent_note: '同步推動附安全煞車裝置車輛之限定駕照概念。' }
+          ],
+          sources: ['風傳媒：交通部公路局 2026 年 12 月 31 日駕照新制整理報導（2026-12-30）'],
+          uncertainty_notes: [
+            '75 歲以上違規肇事駕訓課程之全台統一自費金額，截至報導日仍待主管機關正式公布。',
+            '國際比較欄位之日本條目建議於後續聯網擴充時串接日本警視廳官方資料核對最新細則。'
+          ],
+          related_news_ids: [],
+          view_count: 12650,
+          timeline_events: [
+            { date: '2026-05-31', stage: '分齡上路', title: '定期換照年齡下修至 70 歲並啟動敬老卡回饋', detail: '70 至 74 歲須體檢與講習，75 歲以上另須認知功能測驗或證明；自願繳回駕照者享適用大眾運輸 50% 回饋（月上限 1,500 元，最長 24 個月）。', status: 'completed' },
+            { date: '2026-12-31', stage: '新制實施', title: '高齡違規肇事回訓與路考加嚴正式上路', detail: '75 歲以上違規肇事換照須自費學科與術科各 1 小時駕訓；小型車路考增無號誌路口扣 32 分項目並改採雙路線隨機抽考。', status: 'current' },
+            { date: '待公布／追蹤', stage: '後續檢視', title: '統一自費金額公告與事故率追蹤評估', detail: '持續觀察主管機關公布全台統一收費標準，以及交岔路口事故比例與偏鄉交通配套成效。', status: 'upcoming' }
+          ],
+          bill_progress: {
+            bill_name: '交通部駕照管理與高齡換照改革新制',
+            jurisdiction: '臺灣（交通部公路局）',
+            current_stage: '三項管理新制已正式實施（細部收費標準待公告）',
+            stage_index: 4,
+            stages: ['政策規劃', '配套訂定', '分齡換照上路', '路考與回訓實施', '成效評估檢討'],
+            progress_percent: 85,
+            next_milestone: '追蹤全台統一自費駕訓費用公告，以及偏鄉大眾運輸替代措施落實狀況。'
+          }
+        },
+        {
+          news_id: 'INT-20261231-001',
+          region: 'international',
+          category: '國際治理',
+          title: '聯合國因大國分歧陷入遴選僵局，65 年來首度由看守秘書長帶領進入 2027 年',
+          published_date: '2026-12-31',
+          source_mode: 'verified_sample',
+          verified_facts: '依據美聯社與 PBS NewsHour 2026 年 12 月底報導，因主要大國之間分歧加深導致遴選程序陷入僵局，聯合國自 1961 年以來首度未能如期選出正式新任秘書長，已核准由看守秘書長暫代職務進入 2027 年。同時，聯合國延續了非洲聯盟於索馬利亞之維和任務，但資金來源疑慮仍未消除。',
+          impact_score: 92,
+          impact_level: '極高',
+          objective_impact_summary: '領導層暫時處於看守狀態，可能削弱聯合國在重大區域衝突調解、人道危機應變與氣候融資協商上的政治權威與行政決策速度。對中小型國家而言，多邊主義協調機制的不確定性升高，將促使各國更仰賴區域聯盟或雙邊安全協定。',
+          stakeholder_positions: [
+            { actor: '安理會常任理事國／主要大國', role_or_party: '聯合國核心決策成員', stance: '對候選人選與組織議程存在深度分歧', core_argument: '各方基於自身地緣政治與價值立場難達共識，使正式秘書長任命停滯。', key_basis: '聯合國秘書長選任高度仰賴安理會推薦程序與主要大國政治妥協。' },
+            { actor: '國際多邊機構觀察與會員國代表', role_or_party: '全球治理與外交領域', stance: '憂慮組織公信力與任務資金缺口', core_argument: '指出此為 1961 年以來首見之憲政與治理警訊，呼籲大國恢復建設性協調並確保維和預算穩定。', key_basis: '看守體制缺乏長期政治授權，難以推動結構性改革與跨國爭端斡旋。' }
+          ],
+          global_discussions: [
+            '安理會否決權制度與代表性改革之呼聲再度升高。',
+            '當全球秩序出現領導真空時，區域組織（如非盟、歐盟）與新興合作平台是否需承擔更多安全與人道任務。'
+          ],
+          international_comparisons: [
+            { country_or_region: '歷史對照：1961 年聯合國危機', legal_status: '歷史罕見看守先例', key_rules: '上次聯合國未能及時選出正式秘書長為 1961 年（距今 65 年），凸顯當前大國裂痕深度。', recent_note: '本次遴選僵局使 2027 年成為檢視多邊體系韌性之關鍵年份。' }
+          ],
+          sources: ['Associated Press / PBS NewsHour：UN enters 2027 in uncharted waters with a caretaker chief（2026-12-31）'],
+          uncertainty_notes: ['正式新任秘書長重啟表決與任命之具體時程尚未確定，後續將持續追蹤安理會協商動態。'],
+          related_news_ids: [],
+          view_count: 9430,
+          timeline_events: [
+            { date: '1961', stage: '歷史先例', title: '聯合國前次未能如期選出正式秘書長', detail: '距今 65 年前之治理危機先例，成為評估本次大國分歧深度之歷史對照點。', status: 'completed' },
+            { date: '2026-12-31', stage: '看守交接', title: '遴選僵局未解，看守秘書長帶領進入 2027 年', detail: '大國立場分歧使正式任命停滯；同步延續非盟索馬利亞維和任務，惟預算來源仍存疑慮。', status: 'current' },
+            { date: '2027（待定）', stage: '後續協商', title: '安理會重啟正式秘書長遴選推薦程序', detail: '正式表決時程與維和任務資金配套仍有待主要成員國協商確認。', status: 'upcoming' }
+          ],
+          bill_progress: null
+        },
+        {
+          news_id: 'INT-20261230-002',
+          region: 'international',
+          category: '地緣衝突',
+          title: '俄羅斯與烏克蘭於跨年前夕執行換囚作業，銜接新年停火安排',
+          published_date: '2026-12-30',
+          source_mode: 'verified_sample',
+          verified_facts: '依據 Global National 2026 年 12 月 30 日國際新聞快訊，俄羅斯與烏克蘭於跨年前夕及新年停火相關安排前進行了戰俘交換作業。目前本次範例資料來源僅確認換囚事件本身，具體交換人數、獲釋名單與執行細節尚未於摘要中載明。',
+          impact_score: 80,
+          impact_level: '高',
+          objective_impact_summary: '換囚屬於衝突雙方少數能達成的人道主義與外交溝通指標，雖有助於暫時緩和節慶期間的戰場張力，但是否能轉化為具約束力的長期和平協議仍取決於雙方對領土與安全保證等核心爭端之談判。',
+          stakeholder_positions: [
+            { actor: '人道主義與國際觀察觀點', role_or_party: '戰事監測與國際救援領域', stance: '肯定人道進展，審慎看待停火持久性', core_argument: '換囚直接減輕戰俘與其家屬處境，但停火安排過往曾有脆弱紀錄，須持續查證前線實際遵守狀況。', key_basis: '歷史上多次短期節慶停火仍面臨零星違規風險。' },
+            { actor: '俄羅斯與烏克蘭雙方官方', role_or_party: '衝突當事國', stance: '資訊待官方公報完整補齊', core_argument: '本次離線摘要尚未直接引用雙邊政府正式聲明全文，故暫不代為推論其具體條件。', key_basis: '嚴格遵守客觀查證原則，待取得官方原始聲明後再予補充。' }
+          ],
+          global_discussions: [
+            '新年停火能否成為長期外交談判的窗口，抑或僅為短暫戰術性休整。',
+            '歐洲安全結構與能源市場對前線穩定度保持高度敏感。'
+          ],
+          international_comparisons: [
+            { country_or_region: '紅十字國際委員會（ICRC）架構', legal_status: '《日內瓦公約》規範', key_rules: '戰俘交換與待遇受國際人道法規範，第三方中立機構通常負責協助見證與醫療查驗。', recent_note: '本案實際斡旋方與第三方監察細節仍待查證。' }
+          ],
+          sources: ['Global National：Dec. 30, 2026 Russia, Ukraine swap prisoners ahead of New Year ceasefire'],
+          uncertainty_notes: ['具體換囚人數、軍民身分比例及是否有第三方國家斡旋，目前資料不足，標註為待查證。'],
+          related_news_ids: [],
+          view_count: 5210,
+          timeline_events: [
+            { date: '2026-12-30', stage: '人道交換', title: '跨年前夕執行戰俘交換', detail: '雙方於跨年前夕完成戰俘交換作業，銜接新年停火相關安排（具體交換細節仍待官方補齊）。', status: 'current' },
+            { date: '待查證追蹤', stage: '後續觀察', title: '官方公報查證與停火遵守狀況監測', detail: '需持續比對雙方官方聲明、第三方斡旋單位報告，評估是否具轉化為長期談判之動能。', status: 'upcoming' }
+          ],
+          bill_progress: null
+        },
+        {
+          news_id: 'INT-20261210-003',
+          region: 'international',
+          category: '跨國法規追蹤（與臺灣關聯）',
+          title: '喬治亞國會通過全面禁止代理孕母法案，2027 年 6 月後不再受理過渡案件',
+          published_date: '2026-12-10',
+          source_mode: 'verified_sample',
+          verified_facts: '2026 年 12 月 10 日，喬治亞國會通過全面禁止代理孕母之法案，適用於喬治亞本國公民及外國委託人。依過渡規定，在法案生效前已完成公證之既有合約，仍可於 2027 年 6 月 1 日前進行胚胎植入，但新專案已不再允許啟動。此事件與臺灣近期《人工生殖法》代理孕母修法攻防高度相關，故納入跨國專題關聯追蹤。',
+          impact_score: 86,
+          impact_level: '高',
+          objective_impact_summary: '喬治亞過去長年為歐亞地區少數對跨國已婚異性伴侶開放商業代孕的平價目的地（常見全流程約 4.5 萬至 7 萬美元）。全面禁止後，全球合法且對外國人開放之代孕法域進一步縮減，恐使跨國委託家庭更集中於美國部分州份，同時推升前往法規模糊地區（灰色地帶）的法律風險與親權爭議。',
+          stakeholder_positions: [
+            { actor: '禁令支持陣營（國會多數及倫理團體）', role_or_party: '立法者與社會倫理主張', stance: '防止女性剝削與人口商業化', core_argument: '主張全面禁止可杜絕經濟弱勢女性因補償壓力成為跨境生育服務供給者。', key_basis: '與印度、泰國等過往熱點國家相繼關閉跨國商業代孕之國際趨勢一致。' },
+            { actor: '委託家庭與生殖醫療產業觀點', role_or_party: '跨境家庭與醫療服務領域', stance: '憂心轉向地下化或高風險法域', core_argument: '指出合法通道關閉後，部分具迫切需求之家庭可能轉往缺乏法律保障之灰色市場。', key_basis: '過往個案顯示，欠缺明確親權法令之國家常導致 DNA 認證延宕與出境訴訟風險。' }
+          ],
+          global_discussions: [
+            '商業代孕熱點國家陸續退場，凸顯跨國家庭權益保障與在地婦女人權之間的結構性張力。',
+            '此案例亦成為臺灣社會檢視『若全面禁止』與『若開放利他型』各自伴隨風險的即時國際對照。'
+          ],
+          international_comparisons: [
+            { country_or_region: '臺灣（連動對照）', legal_status: '現行法未開放代理孕母', key_rules: '2026 年 12 月 30 日立法院就修正草案是否納入代孕再度發生議程攻防，目前暫緩審查。', recent_note: '詳見本系統臺灣新聞 TW-20261230-001。' },
+            { country_or_region: '烏克蘭', legal_status: '現行法允許已婚異性夫妻商業代孕', key_rules: '法定架構仍維持運作，但須併行考量戰時安全與跨境行政風險。', recent_note: '與喬治亞形成歐亞地區政策分歧。' }
+          ],
+          sources: [
+            'Pogotowie：Surrogacy Laws by Country 2026 Changes（2026-12-13）',
+            'ProIVF 跨境輔助生殖費用與法規比較整理（2026-10）'
+          ],
+          uncertainty_notes: ['過渡期間內之跨境文件公證與各國護照核發作業可能因行政細則調整而變動。'],
+          related_news_ids: ['TW-20261230-001'],
+          view_count: 7680,
+          timeline_events: [
+            { date: '2026-12-10', stage: '國會通過', title: '喬治亞國會通過全面禁止代理孕母法案', detail: '禁令同時適用於本國公民與外國委託人，不得再啟動新的代孕方案。', status: 'completed' },
+            { date: '2026-12 ~ 2027-05', stage: '過渡期間', title: '既有已公證合約維持緩衝受理', detail: '僅限法案生效前已完成公證之既有合約辦理後續程序與文件作業。', status: 'current' },
+            { date: '2027-06-01', stage: '全面截止', title: '既有合約胚胎植入過渡期截止', detail: '此日期後將不再允許任何既有過渡案件執行胚胎植入，全面封閉合法代孕管道。', status: 'upcoming' }
+          ],
+          bill_progress: {
+            bill_name: '喬治亞全面禁止代理孕母法案',
+            jurisdiction: '喬治亞（國會）',
+            current_stage: '國會已通過，進入既有公證合約過渡期',
+            stage_index: 3,
+            stages: ['法案審查', '國會表決通過', '既有合約過渡期', '全面截止生效'],
+            progress_percent: 75,
+            next_milestone: '2027-06-01 過渡期截止，觀察跨境家庭需求轉移與法律風險變化。'
+          }
+        }
+      ];
+
+      // 煽動詞彙偵測清單（對應 Python ObjectivityAuditor.SENSATIONAL_TERM_MAP）
+      const SENSATIONAL_TERM_MAP = {
+        '怒轟': '表達強烈反對並提出質疑',
+        '痛批': '提出批評意見',
+        '砲轟': '提出公開質疑',
+        '強硬硬幹': '採表決或程序推進方式處理',
+        '硬闖': '依議事程序推動',
+        '洗臉': '反駁對方主張',
+        '打臉': '提出反證予以反駁',
+        '網全炸鍋': '引發社群媒體正反討論',
+        '炸鍋': '引發關注與討論',
+        '震撼彈': '重大消息',
+        '慘遭': '面臨',
+        '全面崩潰': '面臨顯著壓力與失靈風險',
+        '大暴走': '言行引發爭議',
+        '喪權辱國': '涉及主權與外交權益爭議',
+        '黑箱': '被質疑缺乏透明程序',
+        '無恥': '引發道德或立場爭議（應移除情緒形容詞）',
+        '荒謬': '遭部分意見質疑不合理'
+      };
+
+      // 特質分類標籤規則（對應 Python NewsTaggingAndRankingEngine.TRAIT_TAG_RULES）
+      const HOT_TAG = '熱門';
+      const TRAIT_TAG_RULES = {
+        '法規修訂': ['修法', '法案', '草案', '條例', '條文', '國會', '立法院', '三讀', '審查', '法規', 'law', 'regulation', 'bill', 'parliament'],
+        '人權倫理': ['人權', '倫理', '剝削', '代理孕母', '代孕', '人工生殖', '生育', '兒童最佳利益', '女性', 'surrogacy', 'rights'],
+        '交通民生': ['交通', '駕照', '換照', '路考', '行人', '路口', '大眾運輸', '敬老卡', '事故', '用路'],
+        '高齡社會': ['高齡', '長者', '70 歲', '75 歲', '認知功能', '高齡化'],
+        '國際治理': ['聯合國', '安理會', '秘書長', '多邊', '條約', '會員國', '維和', 'UN', 'treaty'],
+        '外交局勢': ['外交', '大國', '分歧', '調解', '斡旋', '協商', '安全協定', '談判'],
+        '地緣衝突': ['俄羅斯', '烏克蘭', '停火', '換囚', '戰俘', '前線', '衝突', 'ceasefire', 'ukraine', 'russia'],
+        '人道救援': ['人道', '戰俘', '紅十字', '日內瓦', '救援', '難民', '家屬'],
+        '跨國比較': ['跨境', '跨國', '喬治亞', '歐盟', '各國', '關聯追蹤', '海外'],
+        '政策新制': ['新制', '上路', '實施', '交通部', '行政院', '禁止', '禁令', 'ban'],
+        '財經貿易': ['關稅', '通膨', '央行', '經濟', '市場', '貿易', 'tariff', 'economy'],
+        '能源科技': ['能源', '半導體', 'AI', '人工智慧', '科技', '電力', '氣候']
+      };
+
+      const DOMAIN_TERMS = [
+        '代理孕母', '代孕', '人工生殖', '生育', '剝削', '跨境', '跨國',
+        '駕照', '換照', '高齡', '長者', '路口', '大眾運輸',
+        '聯合國', '安理會', '秘書長', '多邊', '維和',
+        '俄羅斯', '烏克蘭', '停火', '換囚', '戰俘', '衝突', '斡旋', '談判',
+        '修法', '草案', '國會', '立法院', '禁止', '禁令', '喬治亞',
+        '人權', '倫理', '歐盟'
+      ];
+
+      const STORAGE_KEYS = {
+        SUBS: 'muji_news_subs_v1',
+        VIEWS: 'muji_news_extra_views_v1',
+        PREFS: 'muji_news_reading_prefs_v1',
+        BOOKMARKS: 'muji_news_bookmarks_v1',
+        READ_IDS: 'muji_news_read_ids_v1'
+      };
+
+      // =========================================================================
+      // 2. 應用程式狀態 (State)
+      // =========================================================================
+      const state = {
+        meta: { ...DEFAULT_DATASET_META },
+        rawArticles: cloneArticles(DEFAULT_ARTICLES),
+        isCustomDataset: false,
+        view: 'overview',               // overview | taiwan | international | compare | timeline | bookmarks
+        searchQuery: '',
+        searchMode: 'any',              // any | all
+        searchFields: 'all',            // all | title | stakeholders | countries | facts
+        readFilter: 'all',              // all | unread | read
+        selectedTags: [],
+        sortBy: 'impact',               // impact | views | objectivity
+        onlySubscribed: false,
+        activeArticleId: null,
+        fontSize: 'md',                 // sm | md | lg
+        useSerif: true,                 // 文青版預設採書卷明體呈現長文標題與內文
+        theme: 'paper',                 // paper | sepia | dark
+        compareLeftId: 'TW-20261230-001',
+        compareRightId: 'INT-20261210-003',
+        subscriptions: {
+          topics: [],
+          categories: [],
+          exclusions: []
+        },
+        extraViews: {},
+        bookmarks: [],
+        readIds: []
+      };
+
+      const pendingConfirm = { bookmarks: false, subs: false };
+      let confirmResetTimer = null;
+      let toastTimer = null;
+
+      // =========================================================================
+      // 3. 通用安全工具函式
+      // =========================================================================
+      function cloneArticles(list) {
+        return JSON.parse(JSON.stringify(list || []));
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeTerms(arr) {
+        const seen = new Set();
+        const out = [];
+        for (const item of arr || []) {
+          const clean = String(item || '').trim();
+          if (!clean) continue;
+          const key = clean.toLowerCase();
+          if (!seen.has(key)) {
+            seen.add(key);
+            out.push(clean);
+          }
+        }
+        return out;
+      }
+
+      function formatNumber(n) {
+        return Number(n || 0).toLocaleString('en-US');
+      }
+
+      function showToast(message) {
+        const bar = document.getElementById('toastBar');
+        if (!bar) return;
+        bar.textContent = message;
+        bar.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          bar.classList.add('hidden');
+        }, 2600);
+      }
+
+      function safeLoadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed == null ? fallback : parsed;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSaveStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          // 忽略受限隱私模式之儲存錯誤
+        }
+      }
+
+      function loadPersistedState() {
+        const savedSubs = safeLoadStorage(STORAGE_KEYS.SUBS, null);
+        if (savedSubs && typeof savedSubs === 'object') {
+          state.subscriptions = {
+            topics: normalizeTerms(savedSubs.topics || []),
+            categories: normalizeTerms(savedSubs.categories || []),
+            exclusions: normalizeTerms(savedSubs.exclusions || [])
+          };
+        }
+        const savedViews = safeLoadStorage(STORAGE_KEYS.VIEWS, {});
+        if (savedViews && typeof savedViews === 'object' && !Array.isArray(savedViews)) {
+          state.extraViews = savedViews;
+        }
+        const savedBookmarks = safeLoadStorage(STORAGE_KEYS.BOOKMARKS, []);
+        if (Array.isArray(savedBookmarks)) {
+          state.bookmarks = normalizeTerms(savedBookmarks);
+        }
+        const savedReadIds = safeLoadStorage(STORAGE_KEYS.READ_IDS, []);
+        if (Array.isArray(savedReadIds)) {
+          state.readIds = normalizeTerms(savedReadIds);
+        }
+        const savedPrefs = safeLoadStorage(STORAGE_KEYS.PREFS, {});
+        if (savedPrefs && typeof savedPrefs === 'object') {
+          if (['sm', 'md', 'lg'].includes(savedPrefs.fontSize)) {
+            state.fontSize = savedPrefs.fontSize;
+          }
+          if (typeof savedPrefs.useSerif === 'boolean') {
+            state.useSerif = savedPrefs.useSerif;
+          }
+          if (['paper', 'sepia', 'dark'].includes(savedPrefs.theme)) {
+            state.theme = savedPrefs.theme;
+          }
+          state.onlySubscribed = Boolean(savedPrefs.onlySubscribed);
+        }
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const labelMap = { paper: '日紙', sepia: '護眼', dark: '夜燈' };
+        const iconMap = {
+          paper: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>`,
+          sepia: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+          dark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+        };
+        const labelEl = document.getElementById('themeToggleLabel');
+        const iconEl = document.getElementById('themeToggleIcon');
+        if (labelEl) labelEl.textContent = labelMap[state.theme];
+        if (iconEl) iconEl.innerHTML = iconMap[state.theme];
+
+        document.querySelectorAll('.theme-option-btn').forEach(btn => {
+          const active = btn.getAttribute('data-theme-option') === state.theme;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-muji-red', active);
+          btn.classList.toggle('border-muji-red', active);
+        });
+      }
+
+      function syncBodyScrollLock() {
+        const anyOpen =
+          !document.getElementById('articleModal').classList.contains('hidden') ||
+          !document.getElementById('settingsModal').classList.contains('hidden') ||
+          !document.getElementById('auditModal').classList.contains('hidden');
+        document.body.classList.toggle('overflow-hidden', anyOpen);
+      }
+
+      function saveBookmarks() {
+        safeSaveStorage(STORAGE_KEYS.BOOKMARKS, state.bookmarks);
+      }
+
+      function saveReadIds() {
+        safeSaveStorage(STORAGE_KEYS.READ_IDS, state.readIds);
+      }
+
+      function isBookmarked(id) {
+        return state.bookmarks.includes(id);
+      }
+
+      function isRead(id) {
+        return state.readIds.includes(id);
+      }
+
+      function toggleBookmark(articleId) {
+        if (!articleId) return;
+        if (isBookmarked(articleId)) {
+          state.bookmarks = state.bookmarks.filter(id => id !== articleId);
+          showToast('已從書籤移除');
+        } else {
+          state.bookmarks = normalizeTerms([...state.bookmarks, articleId]);
+          showToast('已加入收藏書籤');
+        }
+        saveBookmarks();
+        renderApp();
+      }
+
+      function toggleReadStatus(articleId, forceValue) {
+        if (!articleId) return;
+        const currentlyRead = isRead(articleId);
+        const nextVal = typeof forceValue === 'boolean' ? forceValue : !currentlyRead;
+        if (nextVal && !currentlyRead) {
+          state.readIds = normalizeTerms([...state.readIds, articleId]);
+          showToast('已標記為已讀');
+        } else if (!nextVal && currentlyRead) {
+          state.readIds = state.readIds.filter(id => id !== articleId);
+          showToast('已標記為未讀');
+        }
+        saveReadIds();
+        renderApp();
+      }
+
+      function openCompareWith(leftId, rightId) {
+        const ids = state.rawArticles.map(a => a.news_id);
+        if (leftId && ids.includes(leftId)) {
+          state.compareLeftId = leftId;
+        }
+        if (rightId && ids.includes(rightId) && rightId !== state.compareLeftId) {
+          state.compareRightId = rightId;
+        } else if (state.compareRightId === state.compareLeftId) {
+          const alt = ids.find(id => id !== state.compareLeftId);
+          if (alt) state.compareRightId = alt;
+        }
+        if (state.activeArticleId) {
+          closeArticle();
+        }
+        state.view = 'compare';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('已開啟專題左右並排比較');
+      }
+
+      function computePairOverlap(left, right) {
+        if (!left || !right) return { sharedTags: [], sharedTerms: [], isCrossRegion: false };
+        const leftTags = new Set((left.tags || []).filter(t => t !== HOT_TAG));
+        const sharedTags = (right.tags || []).filter(t => t !== HOT_TAG && leftTags.has(t));
+        const leftText = `${left.title} ${left.category} ${left.verified_facts} ${left.objective_impact_summary}`.toLowerCase();
+        const rightText = `${right.title} ${right.category} ${right.verified_facts} ${right.objective_impact_summary}`.toLowerCase();
+        const sharedTerms = DOMAIN_TERMS.filter(t =>
+          leftText.includes(t.toLowerCase()) && rightText.includes(t.toLowerCase())
+        );
+        return {
+          sharedTags,
+          sharedTerms: sharedTerms.slice(0, 6),
+          isCrossRegion: left.region !== right.region
+        };
+      }
+
+      // =========================================================================
+      // 4. 客觀性審查、分類標籤、熱門排行與檢索比對規則（與 Python 引擎一致）
+      // =========================================================================
+      function getFontClasses() {
+        if (state.fontSize === 'sm') {
+          return {
+            title: 'text-xl sm:text-2xl',
+            body: 'text-[14px] leading-[1.85]',
+            card: 'text-[13px] leading-[1.75]'
+          };
+        }
+        if (state.fontSize === 'lg') {
+          return {
+            title: 'text-2xl sm:text-[32px]',
+            body: 'text-[17px] leading-[2]',
+            card: 'text-[15px] leading-[1.9]'
+          };
+        }
+        return {
+          title: 'text-xl sm:text-[26px]',
+          body: 'text-[15.5px] leading-[1.92]',
+          card: 'text-[14px] leading-[1.82]'
+        };
+      }
+
+      function auditText(title, bodyTexts, stakeholderCount, sourceCount) {
+        const combined = [title, ...(bodyTexts || [])].join(' ');
+        let score = 100;
+        const flagged = [];
+        const notes = [];
+
+        // 長詞優先掃描並避免同片段重複扣分（例如「網全炸鍋」不再重複計算「炸鍋」）
+        const sortedEntries = Object.entries(SENSATIONAL_TERM_MAP)
+          .sort((a, b) => b[0].length - a[0].length);
+        const matchedTerms = [];
+
+        for (const [badTerm, neutralAlt] of sortedEntries) {
+          if (combined.includes(badTerm) && !matchedTerms.some(longer => longer.includes(badTerm))) {
+            matchedTerms.push(badTerm);
+            flagged.push({ term: badTerm, suggestion: neutralAlt });
+          }
+        }
+
+        if (flagged.length > 0) {
+          const deduction = Math.min(50, flagged.length * 10);
+          score -= deduction;
+          notes.push(`偵測到 ${flagged.length} 處情緒化或煽動性用語（扣 ${deduction} 分），建議改寫為中性敘述。`);
+        } else {
+          notes.push('未偵測到預設清單中之明顯煽動性用語，語氣維持中性。');
+        }
+
+        if (/[!！]/.test(title) || title.includes('？？') || title.includes('??')) {
+          score -= 5;
+          notes.push('標題含強烈情緒標點（驚嘆號或連續問號），建議改為陳述句（扣 5 分）。');
+        }
+
+        const hasMultiple = Number(stakeholderCount || 0) >= 2;
+        if (!hasMultiple) {
+          score -= 20;
+          notes.push('目前僅涵蓋單一或不足兩方立場，存在片面呈現風險（扣 20 分）。');
+        } else {
+          notes.push(`已納入 ${stakeholderCount} 組不同角色或立場之觀點。`);
+        }
+
+        const hasSources = Number(sourceCount || 0) >= 1;
+        if (!hasSources) {
+          score -= 15;
+          notes.push('未標註資料來源，不符合客觀查證標準（扣 15 分）。');
+        } else {
+          notes.push(`已標註 ${sourceCount} 項資料來源，具備可追溯性。`);
+        }
+
+        score = Math.max(0, Math.min(100, score));
+        return {
+          objectivity_score: score,
+          flagged_terms: flagged,
+          has_multiple_perspectives: hasMultiple,
+          has_verified_sources: hasSources,
+          audit_notes: notes
+        };
+      }
+
+      function keywordHit(keyword, textLower) {
+        const kw = String(keyword || '').toLowerCase().trim();
+        if (!kw) return false;
+        if (/^[a-z0-9\s]+$/.test(kw)) {
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return new RegExp(`\\b${escaped}\\b`).test(textLower);
+        }
+        return textLower.includes(kw);
+      }
+
+      function classifyTraitTags(article) {
+        const head = `${article.title || ''} ${article.category || ''}`.toLowerCase();
+        const body = `${article.verified_facts || ''} ${article.objective_impact_summary || ''} ${(article.global_discussions || []).join(' ')}`.toLowerCase();
+        const scored = [];
+        Object.entries(TRAIT_TAG_RULES).forEach(([tag, keywords]) => {
+          let score = 0;
+          for (const kw of keywords) {
+            if (keywordHit(kw, head)) score += 2;
+            if (keywordHit(kw, body)) score += 1;
+          }
+          if (score >= 2) scored.push([score, tag]);
+        });
+        scored.sort((a, b) => (b[0] - a[0]) || a[1].localeCompare(b[1], 'zh-Hant'));
+        const picked = scored.slice(0, 4).map(x => x[1]);
+        return picked.length ? normalizeTerms(picked) : [article.category || '綜合公共議題'];
+      }
+
+      function coreCategoryOverlap(catA, catB) {
+        const a = String(catA || '').trim().toLowerCase();
+        const b = String(catB || '').trim().toLowerCase();
+        if (!a || !b) return false;
+        if (a === b) return true;
+        const roots = ['法規', '人權', '交通', '民生', '國際', '衝突', '財經', '能源', '科技'];
+        return roots.some(r => a.includes(r) && b.includes(r));
+      }
+
+      function buildEnrichedDataset() {
+        const list = state.rawArticles.map(item => {
+          const copy = cloneArticles([item])[0];
+          const baseViews = Number(copy.view_count || 0) > 0
+            ? Number(copy.view_count)
+            : Math.max(1200, Number(copy.impact_score || 60) * 80);
+          copy.effective_views = baseViews + Number(state.extraViews[copy.news_id] || 0);
+          const bodyTexts = [
+            copy.verified_facts || '',
+            copy.objective_impact_summary || '',
+            ...(copy.global_discussions || []),
+            ...((copy.stakeholder_positions || []).flatMap(p => [p.core_argument || '', p.key_basis || '']))
+          ];
+          copy.bias_audit = auditText(
+            copy.title || '',
+            bodyTexts,
+            (copy.stakeholder_positions || []).length,
+            (copy.sources || []).filter(s => String(s).trim()).length
+          );
+          return copy;
+        });
+
+        const avgViews = list.length
+          ? list.reduce((sum, x) => sum + x.effective_views, 0) / list.length
+          : 0;
+        const hotThreshold = list.length ? Math.max(1, Math.round(avgViews)) : 0;
+        const hotTopK = Number(state.meta.hot_top_k || 3);
+
+        // 依點閱數排定全域熱門名次與標籤
+        const ranked = [...list].sort((a, b) =>
+          (b.effective_views - a.effective_views) ||
+          ((b.impact_score || 0) - (a.impact_score || 0)) ||
+          String(b.published_date || '').localeCompare(String(a.published_date || ''))
+        );
+
+        const tagMap = {};
+        ranked.forEach((item, idx) => {
+          item.popularity_rank = idx + 1;
+          item.is_hot = item.effective_views >= hotThreshold && item.popularity_rank <= hotTopK;
+          const traits = classifyTraitTags(item);
+          item.tags = item.is_hot
+            ? [HOT_TAG, ...traits.filter(t => t !== HOT_TAG)]
+            : traits.filter(t => t !== HOT_TAG);
+          item.tags.forEach(tag => {
+            if (!tagMap[tag]) {
+              tagMap[tag] = { tag, count: 0, totalViews: 0, isHot: tag === HOT_TAG };
+            }
+            tagMap[tag].count += 1;
+            tagMap[tag].totalViews += item.effective_views;
+          });
+        });
+
+        // 計算跨區域延伸閱讀／相關新聞
+        list.forEach(brief => {
+          const briefTags = new Set((brief.tags || []).filter(t => t !== HOT_TAG));
+          const briefText = `${brief.title} ${brief.category} ${brief.verified_facts} ${brief.objective_impact_summary} ${brief.bill_progress ? brief.bill_progress.bill_name : ''}`.toLowerCase();
+          const candidates = [];
+
+          list.forEach(cand => {
+            if (cand.news_id === brief.news_id) return;
+            let score = 0;
+            const reasons = [];
+
+            const explicitMatch =
+              (brief.related_news_ids || []).includes(cand.news_id) ||
+              (cand.related_news_ids || []).includes(brief.news_id);
+            if (explicitMatch) {
+              score += 50;
+              reasons.push('跨區域專題關聯');
+            }
+
+            const sharedTags = (cand.tags || []).filter(t => t !== HOT_TAG && briefTags.has(t));
+            if (sharedTags.length > 0) {
+              score += 12 * sharedTags.length;
+              reasons.push(`共同標籤：${sharedTags.slice(0, 3).join('、')}`);
+            }
+
+            if (coreCategoryOverlap(brief.category, cand.category)) {
+              score += 10;
+              reasons.push('相近新聞類別');
+            }
+
+            const candText = `${cand.title} ${cand.category} ${cand.verified_facts} ${cand.objective_impact_summary} ${cand.bill_progress ? cand.bill_progress.bill_name : ''}`.toLowerCase();
+            const sharedTerms = DOMAIN_TERMS.filter(t =>
+              briefText.includes(t.toLowerCase()) && candText.includes(t.toLowerCase())
+            );
+            if (sharedTerms.length > 0) {
+              score += Math.min(20, 4 * sharedTerms.length);
+              reasons.push(`共同議題：${sharedTerms.slice(0, 3).join('、')}`);
+            }
+
+            if (score >= 8) {
+              candidates.push({
+                news_id: cand.news_id,
+                title: cand.title,
+                region: cand.region,
+                published_date: cand.published_date,
+                category: cand.category,
+                effective_views: cand.effective_views,
+                is_hot: cand.is_hot,
+                tags: cand.tags,
+                relevance_score: score,
+                relation_reasons: reasons,
+                is_cross_region: cand.region !== brief.region
+              });
+            }
+          });
+
+          candidates.sort((a, b) =>
+            (b.relevance_score - a.relevance_score) ||
+            (b.effective_views - a.effective_views)
+          );
+          brief.related_news_items = candidates.slice(0, 3);
+        });
+
+        const tagCatalog = Object.values(tagMap).sort((a, b) =>
+          (Number(b.isHot) - Number(a.isHot)) ||
+          (b.count - a.count) ||
+          (b.totalViews - a.totalViews) ||
+          a.tag.localeCompare(b.tag, 'zh-Hant')
+        );
+
+        const allCategories = normalizeTerms(list.map(x => x.category));
+
+        return {
+          all: list,
+          trending: ranked.slice(0, 3),
+          tagCatalog,
+          allCategories,
+          hotThreshold,
+          avgViews
+        };
+      }
+
+      function extractFieldTexts(item) {
+        return {
+          title: `${item.title || ''} ${item.category || ''}`,
+          stakeholders: (item.stakeholder_positions || [])
+            .map(p => `${p.actor} ${p.role_or_party} ${p.stance} ${p.core_argument} ${p.key_basis}`)
+            .join(' '),
+          countries: [
+            ...(item.global_discussions || []),
+            ...(item.international_comparisons || [])
+              .map(c => `${c.country_or_region} ${c.legal_status} ${c.key_rules} ${c.recent_note}`)
+          ].join(' '),
+          facts: `${item.verified_facts || ''} ${item.objective_impact_summary || ''} ${(item.uncertainty_notes || []).join(' ')}`,
+          sources: (item.sources || []).join(' ')
+        };
+      }
+
+      function filterAndSortArticles(dataset) {
+        const queryTerms = normalizeTerms(state.searchQuery.split(/[\s,，、;；]+/));
+        const fieldMeta = {
+          title: [10, '標題/類別'],
+          stakeholders: [6, '各方立場'],
+          countries: [6, '國際/各國'],
+          facts: [4, '事實/影響'],
+          sources: [2, '來源']
+        };
+
+        let excludedCount = 0;
+        const filtered = [];
+
+        dataset.all.forEach(item => {
+          const fields = extractFieldTexts(item);
+          const fullLower = Object.values(fields).join(' ').toLowerCase();
+          const catLower = String(item.category || '').toLowerCase();
+
+          // 1. 排除關鍵字優先檢查
+          const isExcluded = state.subscriptions.exclusions.some(ex =>
+            fullLower.includes(ex.toLowerCase())
+          );
+          if (isExcluded) {
+            excludedCount += 1;
+            return;
+          }
+
+          // 2. 關注訂閱比對
+          const matchedTopics = [];
+          state.subscriptions.categories.forEach(cat => {
+            if (catLower.includes(cat.toLowerCase())) matchedTopics.push(`類別:${cat}`);
+          });
+          state.subscriptions.topics.forEach(topic => {
+            if (fullLower.includes(topic.toLowerCase())) matchedTopics.push(topic);
+          });
+          item.matched_topics = normalizeTerms(matchedTopics);
+
+          if (state.onlySubscribed && item.matched_topics.length === 0) {
+            return;
+          }
+
+          // 2.5 閱讀狀態篩選（全部 / 僅未讀 / 僅已讀）
+          if (state.readFilter === 'unread' && isRead(item.news_id)) {
+            return;
+          }
+          if (state.readFilter === 'read' && !isRead(item.news_id)) {
+            return;
+          }
+
+          // 3. 分類標籤篩選
+          if (state.selectedTags.length > 0) {
+            const itemTagSet = new Set(item.tags.map(t => t.toLowerCase()));
+            const hitTag = state.selectedTags.some(t => itemTagSet.has(t.toLowerCase()));
+            if (!hitTag) return;
+          }
+
+          // 4. 多欄位關鍵字檢索
+          item.search_score = 0;
+          item.search_matched_fields = [];
+          if (queryTerms.length > 0) {
+            const targetKeys = state.searchFields === 'all'
+              ? Object.keys(fieldMeta)
+              : [state.searchFields];
+            const termHits = {};
+            queryTerms.forEach(t => { termHits[t] = false; });
+            let score = 0;
+            const hitLabels = [];
+
+            targetKeys.forEach(key => {
+              const textLower = String(fields[key] || '').toLowerCase();
+              const [weight, label] = fieldMeta[key];
+              let fieldHit = false;
+              queryTerms.forEach(term => {
+                if (textLower.includes(term.toLowerCase())) {
+                  termHits[term] = true;
+                  score += weight;
+                  fieldHit = true;
+                }
+              });
+              if (fieldHit) hitLabels.push(label);
+            });
+
+            const hitValues = Object.values(termHits);
+            const matched = state.searchMode === 'all'
+              ? hitValues.every(Boolean)
+              : hitValues.some(Boolean);
+            if (!matched) return;
+
+            if (queryTerms.length > 1 && hitValues.every(Boolean)) {
+              score += 5;
+            }
+            item.search_score = score;
+            item.search_matched_fields = hitLabels;
+          }
+
+          filtered.push(item);
+        });
+
+        // 若篩選「熱門」且使用者未調整其他排序，優先依點閱數呈現
+        const effectiveSort = (
+          state.sortBy === 'impact' &&
+          state.selectedTags.includes(HOT_TAG)
+        ) ? 'views' : state.sortBy;
+
+        filtered.sort((a, b) => {
+          if (b.search_score !== a.search_score) return b.search_score - a.search_score;
+          const aSub = a.matched_topics.length > 0 ? 1 : 0;
+          const bSub = b.matched_topics.length > 0 ? 1 : 0;
+          if (bSub !== aSub) return bSub - aSub;
+          if (effectiveSort === 'views') {
+            return (b.effective_views - a.effective_views) || (b.impact_score - a.impact_score);
+          }
+          if (effectiveSort === 'objectivity') {
+            return (b.bias_audit.objectivity_score - a.bias_audit.objectivity_score) || (b.impact_score - a.impact_score);
+          }
+          return (b.impact_score - a.impact_score) || (b.effective_views - a.effective_views);
+        });
+
+        return { filtered, excludedCount, queryTerms };
+      }
+
+      // =========================================================================
+      // 5. 元件渲染函式（純粹極簡無印美學）
+      // =========================================================================
+      function renderStatusBadgeText(status) {
+        if (status === 'current') return { label: '進行中', dot: 'bg-muji-wood', text: 'text-muji-wood' };
+        if (status === 'paused') return { label: '暫緩待續', dot: 'bg-muji-red', text: 'text-muji-red' };
+        if (status === 'upcoming') return { label: '待推進', dot: 'bg-muji-surface border border-muji-muted', text: 'text-muji-muted' };
+        return { label: '已完成', dot: 'bg-muji-sage', text: 'text-muji-sage' };
+      }
+
+      function renderNewsCard(item) {
+        const fc = getFontClasses();
+        const regionLabel = item.region === 'taiwan' ? '臺灣' : '國際';
+        const bookmarked = isBookmarked(item.news_id);
+        const readDone = isRead(item.news_id);
+        const excerpt = String(item.verified_facts || '').slice(0, 108) + (String(item.verified_facts || '').length > 108 ? '…' : '');
+        const tagPills = (item.tags || []).slice(0, 4).map(tag => {
+          const isHot = tag === HOT_TAG;
+          return isHot
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-full bg-muji-redsoft text-muji-red tracking-wide">
+                 <span class="w-1.5 h-1.5 rounded-full bg-muji-red"></span>${escapeHtml(tag)}
+               </span>`
+            : `<span class="px-2 py-0.5 text-[11px] rounded-full bg-muji-soft text-muji-sub tracking-wide">${escapeHtml(tag)}</span>`;
+        }).join('');
+
+        const billHtml = item.bill_progress
+          ? `<div class="pt-3 border-t border-muji-line/70 space-y-1.5">
+               <div class="flex items-center justify-between text-[11px] text-muji-muted">
+                 <span class="truncate pr-2">${escapeHtml(item.bill_progress.current_stage)}</span>
+                 <span class="tabular-nums shrink-0">${item.bill_progress.progress_percent}%</span>
+               </div>
+               <div class="w-full h-1 bg-muji-stone rounded-full overflow-hidden">
+                 <div class="h-full bg-muji-wood rounded-full" style="width:${Math.max(0, Math.min(100, item.bill_progress.progress_percent))}%"></div>
+               </div>
+             </div>`
+          : '';
+
+        const subHitHtml = (item.matched_topics || []).length > 0
+          ? `<span class="inline-flex items-center gap-1 text-[11px] text-muji-red">
+               <span aria-hidden="true">●</span> 關注：${escapeHtml(item.matched_topics.slice(0, 2).join('、'))}
+             </span>`
+          : '';
+
+        const searchHitHtml = item.search_score > 0
+          ? `<span class="text-[11px] text-muji-wood">命中：${escapeHtml(item.search_matched_fields.join('、'))}</span>`
+          : '';
+
+        const regionSealCls = item.region === 'taiwan'
+          ? 'border-muji-red/40 text-muji-red bg-muji-redsoft/50'
+          : 'border-muji-wood/40 text-muji-wood bg-muji-soft';
+
+        const readBadge = readDone
+          ? `<span class="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-muji-stone/80 text-muji-sage tracking-wider">✓ 已讀</span>`
+          : '';
+
+        const bookmarkIcon = bookmarked
+          ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h12a1 1 0 0 1 1 1v19l-7-4-7 4V3a1 1 0 0 1 1-1z"/></svg>`
+          : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-3.5L6 21V3z"/></svg>`;
+
+        return `
+          <article
+            data-article-id="${escapeHtml(item.news_id)}"
+            class="news-card group bg-muji-surface border border-muji-line hover:border-muji-wood rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors ${readDone ? 'opacity-90' : ''}"
+          >
+            <!-- 可點擊的主要閱讀區塊（語意化 button 內嵌避免巢狀互動衝突） -->
+            <button
+              type="button"
+              data-open-article="${escapeHtml(item.news_id)}"
+              class="text-left w-full space-y-3 focus:outline-none focus:ring-2 focus:ring-muji-wood/30 rounded-lg"
+            >
+              <!-- 文青印記中繼資訊列 -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muji-muted tracking-wider">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="seal-badge px-1.5 py-0.5 text-[10px] border font-medium ${regionSealCls}">${regionLabel}</span>
+                  <span class="tabular-nums">${escapeHtml(item.published_date)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>${escapeHtml(item.category)}</span>
+                  ${readBadge}
+                </div>
+                <div class="flex items-center gap-2.5 tabular-nums">
+                  <span>影響 ${item.impact_score}</span>
+                  <span>客觀 ${item.bias_audit.objectivity_score}</span>
+                </div>
+              </div>
+
+              <!-- 書卷明體標題 -->
+              <h3 class="font-serif text-[17px] sm:text-[18px] font-medium ${readDone ? 'text-muji-sub' : 'text-muji-ink'} leading-snug tracking-wide group-hover:text-muji-red transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <!-- 事實摘要節錄 -->
+              <p class="${fc.card} text-muji-sub">
+                ${escapeHtml(excerpt)}
+              </p>
+
+              <!-- 標籤與關注命中提示 -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                ${tagPills}
+              </div>
+              ${(subHitHtml || searchHitHtml) ? `<div class="flex flex-wrap items-center gap-3 pt-0.5">${subHitHtml}${searchHitHtml}</div>` : ''}
+            </button>
+
+            <div class="space-y-3">
+              ${billHtml}
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muji-muted pt-1">
+                <span class="tabular-nums">點閱 ${formatNumber(item.effective_views)} · #${item.popularity_rank}</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-bookmark-id="${escapeHtml(item.news_id)}"
+                    class="card-action-btn inline-flex items-center gap-1 px-2 py-1 rounded-md border transition-colors ${bookmarked ? 'border-muji-red/40 bg-muji-redsoft text-muji-red' : 'border-muji-line bg-muji-paper/60 text-muji-muted hover:text-muji-ink hover:border-muji-wood'}"
+                    aria-label="${bookmarked ? '取消收藏' : '加入書籤'}"
+                    title="${bookmarked ? '取消收藏' : '加入書籤'}"
+                  >
+                    ${bookmarkIcon}
+                    <span class="text-[11px]">${bookmarked ? '已收藏' : '收藏'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-compare-left="${escapeHtml(item.news_id)}"
+                    data-compare-right="${escapeHtml((item.related_news_items && item.related_news_items[0]) ? item.related_news_items[0].news_id : '')}"
+                    class="card-action-btn px-2 py-1 text-[11px] rounded-md border border-muji-line bg-muji-paper/60 text-muji-muted hover:text-muji-ink hover:border-muji-wood transition-colors"
+                    title="進入專題左右比較"
+                  >
+                    比較
+                  </button>
+                  <button
+                    type="button"
+                    data-open-article="${escapeHtml(item.news_id)}"
+                    class="px-2 py-1 text-[11px] text-muji-sub hover:text-muji-ink tracking-wider transition-colors"
+                  >
+                    閱讀 →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderTrendingStrip(trendingItems) {
+        if (!trendingItems || !trendingItems.length) return '';
+        const itemsHtml = trendingItems.map((item, idx) => {
+          const regionLabel = item.region === 'taiwan' ? '臺灣' : '國際';
+          const readDone = isRead(item.news_id);
+          const hotBadge = item.is_hot
+            ? `<span class="inline-flex items-center gap-1 text-[10px] text-muji-red tracking-wider"><span class="w-1.5 h-1.5 rounded-full bg-muji-red"></span>熱門</span>`
+            : `<span class="text-[10px] text-muji-muted tracking-wider">焦點</span>`;
+          return `
+            <button
+              type="button"
+              data-open-article="${escapeHtml(item.news_id)}"
+              class="text-left w-full py-4 sm:py-0 sm:px-5 first:sm:pl-0 last:sm:pr-0 flex items-start gap-3.5 group focus:outline-none focus:ring-2 focus:ring-muji-wood/30 rounded-lg"
+            >
+              <span class="font-serif italic text-xl sm:text-2xl text-muji-muted/80 group-hover:text-muji-red tabular-nums leading-none pt-0.5 transition-colors shrink-0">
+                0${idx + 1}
+              </span>
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  ${hotBadge}
+                  <span class="text-[10px] text-muji-muted">${regionLabel}</span>
+                  ${readDone ? `<span class="text-[10px] text-muji-sage">已讀</span>` : ''}
+                  <span class="text-[10px] text-muji-muted tabular-nums ml-auto">${formatNumber(item.effective_views)} 次</span>
+                </div>
+                <div class="font-serif text-sm ${readDone ? 'text-muji-sub' : 'text-muji-ink'} leading-snug tracking-wide group-hover:text-muji-red transition-colors line-clamp-2">
+                  ${escapeHtml(item.title)}
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <section aria-label="熱門點閱排行" class="border-b border-muji-line pb-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <h2 class="text-xs font-medium tracking-[0.2em] text-muji-sub">熱門排行 · 今日最多閱讀</h2>
+              <span class="text-[11px] text-muji-muted">點開文章將自動標記已讀並累計點閱</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-muji-line">
+              ${itemsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderTimelineTrackerView(articles) {
+        const tracked = [...articles]
+          .filter(a => a.bill_progress || (a.timeline_events && a.timeline_events.length > 0))
+          .sort((a, b) => (Number(Boolean(b.bill_progress)) - Number(Boolean(a.bill_progress))) || (b.impact_score - a.impact_score));
+
+        if (!tracked.length) {
+          return renderEmptyState();
+        }
+
+        const cards = tracked.map(item => {
+          const regionLabel = item.region === 'taiwan' ? '臺灣' : '國際';
+          let progressSection = '';
+          if (item.bill_progress) {
+            const bp = item.bill_progress;
+            const stepsHtml = (bp.stages || []).map((stage, i) => {
+              const stepNum = i + 1;
+              const isDone = stepNum < bp.stage_index;
+              const isCurr = stepNum === bp.stage_index;
+              const dotCls = isDone
+                ? 'bg-muji-sage text-muji-paper'
+                : (isCurr ? 'bg-muji-red text-muji-paper' : 'bg-muji-stone text-muji-muted');
+              return `
+                <div class="flex items-center gap-1.5 text-[11px] whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[9px] ${dotCls}">${isDone ? '✓' : stepNum}</span>
+                  <span class="${isCurr ? 'text-muji-ink font-medium' : 'text-muji-muted'}">${escapeHtml(stage)}</span>
+                </div>
+              `;
+            }).join('<span class="hidden sm:inline-block w-4 h-px bg-muji-line"></span>');
+
+            progressSection = `
+              <div class="p-4 sm:p-5 rounded-lg bg-muji-soft border border-muji-line/80 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <div class="text-sm font-medium text-muji-ink">${escapeHtml(bp.bill_name)}</div>
+                  <div class="text-xs text-muji-muted">${escapeHtml(bp.jurisdiction)}</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs text-muji-sub">
+                    <span>${escapeHtml(bp.current_stage)}</span>
+                    <span class="tabular-nums font-medium">${bp.progress_percent}%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-muji-stone rounded-full overflow-hidden">
+                    <div class="h-full bg-muji-wood rounded-full" style="width:${Math.max(0, Math.min(100, bp.progress_percent))}%"></div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">${stepsHtml}</div>
+                <div class="text-xs text-muji-muted pt-1">下一觀察指標：${escapeHtml(bp.next_milestone)}</div>
+              </div>
+            `;
+          }
+
+          const timelineHtml = (item.timeline_events || []).map(ev => {
+            const st = renderStatusBadgeText(ev.status);
+            return `
+              <li class="group relative pl-6 pb-4 last:pb-0">
+                <span class="absolute left-[4px] top-2 bottom-0 w-px bg-muji-line group-last:hidden"></span>
+                <span class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+                <div class="flex flex-wrap items-baseline gap-2 text-xs">
+                  <span class="font-medium text-muji-ink tabular-nums">${escapeHtml(ev.date)}</span>
+                  <span class="${st.text} text-[11px]">${st.label}</span>
+                  <span class="text-muji-muted">· ${escapeHtml(ev.stage)}</span>
+                </div>
+                <div class="text-sm text-muji-ink mt-0.5">${escapeHtml(ev.title)}</div>
+                <p class="text-xs text-muji-sub leading-relaxed mt-0.5">${escapeHtml(ev.detail)}</p>
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <section class="bg-muji-surface border border-muji-line rounded-xl p-5 sm:p-7 space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-muji-line/80 pb-4">
+                <div class="space-y-1">
+                  <div class="text-[11px] text-muji-muted tracking-wider">${regionLabel} · ${escapeHtml(item.category)} · ${item.bill_progress ? '法案／政策進度追蹤' : '重大事件時間軸'}</div>
+                  <h3 class="font-serif text-base sm:text-lg font-medium text-muji-ink leading-snug">${escapeHtml(item.title)}</h3>
+                </div>
+                <button
+                  type="button"
+                  data-open-article="${escapeHtml(item.news_id)}"
+                  class="shrink-0 self-start px-3.5 py-2 text-xs tracking-wider rounded-lg border border-muji-line bg-muji-paper text-muji-ink hover:border-muji-wood transition-colors"
+                >
+                  閱讀全文 →
+                </button>
+              </div>
+              ${progressSection}
+              <ol class="pt-1">${timelineHtml}</ol>
+            </section>
+          `;
+        }).join('');
+
+        return `
+          <section class="space-y-6">
+            <div class="space-y-1">
+              <h2 class="font-serif text-lg font-medium tracking-wider text-muji-ink">歷史時間軸與法案／政策進度追蹤</h2>
+              <p class="text-xs text-muji-muted">按時間軸掌握重要議題的來龍去脈，區分已完成、進行中、暫緩與後續待觀察節點。</p>
+            </div>
+            <div class="space-y-6">${cards}</div>
+          </section>
+        `;
+      }
+
+      // =========================================================================
+      // 專題左右並排比較視圖（預設對照臺灣《人工生殖法》× 喬治亞代孕禁令）
+      // =========================================================================
+      function renderCompareView(dataset) {
+        const all = dataset.all;
+        if (all.length < 2) {
+          return renderEmptyState('目前新聞庫少於兩則新聞，無法進行左右並排比較。');
+        }
+
+        // 若原 ID 已不在資料集內（例如匯入自訂 JSON），自動回退至前兩篇
+        if (!all.some(a => a.news_id === state.compareLeftId)) {
+          state.compareLeftId = all[0].news_id;
+        }
+        if (!all.some(a => a.news_id === state.compareRightId) || state.compareRightId === state.compareLeftId) {
+          const fallback = all.find(a => a.news_id !== state.compareLeftId) || all[0];
+          state.compareRightId = fallback.news_id;
+        }
+
+        const left = all.find(a => a.news_id === state.compareLeftId);
+        const right = all.find(a => a.news_id === state.compareRightId);
+        const overlap = computePairOverlap(left, right);
+        const hasSurrogacyPair =
+          all.some(a => a.news_id === 'TW-20261230-001') &&
+          all.some(a => a.news_id === 'INT-20261210-003');
+
+        const buildOptions = (selectedId) => all.map(a => {
+          const reg = a.region === 'taiwan' ? '臺灣' : '國際';
+          const shortTitle = a.title.length > 28 ? a.title.slice(0, 28) + '…' : a.title;
+          return `<option value="${escapeHtml(a.news_id)}" ${a.news_id === selectedId ? 'selected' : ''}>[${reg}] ${escapeHtml(shortTitle)}</option>`;
+        }).join('');
+
+        const renderSideProgress = (item) => {
+          if (!item.bill_progress) {
+            return `<div class="p-4 rounded-lg bg-muji-soft/60 border border-dashed border-muji-line text-xs text-muji-muted leading-relaxed">
+                      此新聞屬於一般重大事件追蹤，尚無單一法案進度條。
+                    </div>`;
+          }
+          const bp = item.bill_progress;
+          return `
+            <div class="p-4 rounded-lg bg-muji-soft border border-muji-line/90 space-y-2.5">
+              <div class="text-xs font-medium text-muji-ink">${escapeHtml(bp.bill_name)}</div>
+              <div class="flex items-center justify-between text-[11px] text-muji-sub">
+                <span>${escapeHtml(bp.current_stage)}</span>
+                <span class="tabular-nums font-medium">${bp.progress_percent}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-muji-stone rounded-full overflow-hidden">
+                <div class="h-full bg-muji-wood rounded-full" style="width:${Math.max(0, Math.min(100, bp.progress_percent))}%"></div>
+              </div>
+              <div class="text-[11px] text-muji-muted">下一指標：${escapeHtml(bp.next_milestone)}</div>
+            </div>
+          `;
+        };
+
+        const renderSideHeader = (item, sideLabel) => {
+          const reg = item.region === 'taiwan' ? '臺灣' : '國際';
+          const bookmarked = isBookmarked(item.news_id);
+          return `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muji-muted">
+                <div class="flex items-center gap-2">
+                  <span class="seal-badge px-1.5 py-0.5 border border-muji-wood/40 text-muji-wood">${sideLabel}</span>
+                  <span>${reg}</span>
+                  <span>·</span>
+                  <span class="tabular-nums">${escapeHtml(item.published_date)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-bookmark-id="${escapeHtml(item.news_id)}" class="text-[11px] ${bookmarked ? 'text-muji-red' : 'text-muji-muted hover:text-muji-ink'}">
+                    ${bookmarked ? '★ 已收藏' : '☆ 收藏'}
+                  </button>
+                  <button type="button" data-open-article="${escapeHtml(item.news_id)}" class="text-[11px] text-muji-sub hover:text-muji-ink underline underline-offset-4">
+                    完整閱讀
+                  </button>
+                </div>
+              </div>
+              <h3 class="font-serif text-base sm:text-[18px] font-medium text-muji-ink leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${(item.tags || []).map(t => `<span class="px-2 py-0.5 text-[11px] rounded-full ${t === HOT_TAG ? 'bg-muji-redsoft text-muji-red' : 'bg-muji-soft text-muji-sub'}">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        };
+
+        const renderCompareRow = (label, leftHtml, rightHtml) => `
+          <div class="border-t border-muji-line pt-5 space-y-3">
+            <div class="text-[11px] font-medium tracking-[0.2em] text-muji-muted">${label}</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+              <div class="min-w-0">${leftHtml}</div>
+              <div class="min-w-0 pt-4 border-t border-dashed border-muji-line md:pt-0 md:border-t-0 md:pl-8 md:border-l md:border-solid md:border-muji-line/80">${rightHtml}</div>
+            </div>
+          </div>
+        `;
+
+        const impactDiff = left.impact_score - right.impact_score;
+        const objDiff = left.bias_audit.objectivity_score - right.bias_audit.objectivity_score;
+        const renderMetrics = (item, other) => `
+          <div class="grid grid-cols-3 gap-2 text-center p-3 rounded-lg bg-muji-paper border border-muji-line/80">
+            <div>
+              <div class="text-[10px] text-muji-muted">影響力</div>
+              <div class="font-serif text-lg tabular-nums ${item.impact_score >= other.impact_score ? 'text-muji-ink font-medium' : 'text-muji-sub'}">${item.impact_score}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-muji-muted">客觀性</div>
+              <div class="font-serif text-lg tabular-nums ${item.bias_audit.objectivity_score >= other.bias_audit.objectivity_score ? 'text-muji-sage font-medium' : 'text-muji-sub'}">${item.bias_audit.objectivity_score}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-muji-muted">點閱數</div>
+              <div class="font-serif text-base sm:text-lg tabular-nums text-muji-ink pt-0.5">${formatNumber(item.effective_views)}</div>
+            </div>
+          </div>
+        `;
+
+        const renderPositions = (item) => (item.stakeholder_positions || []).length
+          ? `<ul class="space-y-2.5">
+               ${item.stakeholder_positions.map(p => `
+                 <li class="p-3 rounded-lg bg-muji-paper/80 border border-muji-line/70 space-y-1 text-xs leading-relaxed">
+                   <div class="flex flex-wrap items-center justify-between gap-1.5">
+                     <span class="font-medium text-muji-ink">${escapeHtml(p.actor)}</span>
+                     <span class="px-2 py-0.5 rounded bg-muji-stone text-muji-sub text-[10px]">${escapeHtml(p.stance)}</span>
+                   </div>
+                   <p class="text-muji-sub">${escapeHtml(p.core_argument)}</p>
+                 </li>
+               `).join('')}
+             </ul>`
+          : `<p class="text-xs text-muji-muted">暫無多方立場紀錄。</p>`;
+
+        const renderGlobalNotes = (item) => {
+          const items = [
+            ...(item.global_discussions || []).map(d => `<li>${escapeHtml(d)}</li>`),
+            ...(item.international_comparisons || []).slice(0, 3).map(c =>
+              `<li><span class="font-medium text-muji-ink">${escapeHtml(c.country_or_region)}</span>（${escapeHtml(c.legal_status)}）：${escapeHtml(c.key_rules)}</li>`
+            )
+          ];
+          return items.length
+            ? `<ul class="list-disc pl-4 space-y-1.5 text-xs text-muji-sub leading-relaxed">${items.join('')}</ul>`
+            : `<p class="text-xs text-muji-muted">暫無國際對照資料。</p>`;
+        };
+
+        const renderMiniTimeline = (item) => (item.timeline_events || []).length
+          ? `<ol class="space-y-2 text-xs">
+               ${item.timeline_events.map(ev => {
+                 const st = renderStatusBadgeText(ev.status);
+                 return `
+                   <li class="flex items-start gap-2.5">
+                     <span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${st.dot}"></span>
+                     <div class="min-w-0">
+                       <span class="font-medium text-muji-ink tabular-nums">${escapeHtml(ev.date)}</span>
+                       <span class="text-muji-muted"> · ${escapeHtml(ev.stage)}</span>
+                       <div class="text-muji-sub">${escapeHtml(ev.title)}</div>
+                     </div>
+                   </li>
+                 `;
+               }).join('')}
+             </ol>`
+          : `<p class="text-xs text-muji-muted">暫無時間軸節點。</p>`;
+
+        return `
+          <section aria-label="專題左右並排比較" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="space-y-1">
+                <h2 class="font-serif text-lg sm:text-xl font-medium tracking-wider text-muji-ink">專題左右並排比較</h2>
+                <p class="text-xs text-muji-muted">任選兩則新聞對照影響力、事實、各方主張與歷史時間軸，特別適合檢視跨國法規差異。</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${hasSurrogacyPair ? `<button type="button" id="presetSurrogacyCompareBtn" class="px-3 py-1.5 text-xs rounded-lg border border-muji-red/30 bg-muji-redsoft text-muji-red hover:border-muji-red transition-colors">代孕專題：臺喬對照</button>` : ''}
+                <button type="button" id="swapCompareBtn" class="px-3 py-1.5 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-sub hover:text-muji-ink transition-colors">⇄ 對調左右</button>
+                <button type="button" id="copyCompareBtn" class="px-3 py-1.5 text-xs rounded-lg bg-muji-ink text-muji-paper hover:bg-muji-ink/90 transition-colors">複製比較摘要</button>
+              </div>
+            </div>
+
+            <!-- 雙欄新聞選擇器 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-xl bg-muji-soft border border-muji-line">
+              <label class="space-y-1">
+                <span class="text-[11px] tracking-widest text-muji-muted">左側新聞 (A)</span>
+                <select id="compareLeftSelect" class="w-full py-2 px-3 text-xs sm:text-sm bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood">
+                  ${buildOptions(left.news_id)}
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[11px] tracking-widest text-muji-muted">右側新聞 (B)</span>
+                <select id="compareRightSelect" class="w-full py-2 px-3 text-xs sm:text-sm bg-muji-surface border border-muji-line rounded-lg text-muji-ink focus:outline-none focus:border-muji-wood">
+                  ${buildOptions(right.news_id)}
+                </select>
+              </label>
+            </div>
+
+            <!-- 共同議題與差異提示條 -->
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 rounded-lg bg-muji-surface border border-muji-line text-xs text-muji-sub">
+              <span><strong class="text-muji-ink font-medium">${overlap.isCrossRegion ? '跨區域對照' : '同區域對照'}</strong>（影響力差 ${impactDiff === 0 ? '0' : (impactDiff > 0 ? `+${impactDiff}` : impactDiff)}｜客觀性差 ${objDiff === 0 ? '0' : (objDiff > 0 ? `+${objDiff}` : objDiff)}）</span>
+              ${overlap.sharedTags.length ? `<span>共同標籤：${escapeHtml(overlap.sharedTags.join('、'))}</span>` : ''}
+              ${overlap.sharedTerms.length ? `<span>共同核心詞：${escapeHtml(overlap.sharedTerms.join('、'))}</span>` : ''}
+            </div>
+
+            <!-- 主比較紙面 -->
+            <div class="bg-muji-surface border border-muji-line rounded-xl p-5 sm:p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                ${renderSideHeader(left, 'A')}
+                <div class="pt-5 border-t border-muji-line md:pt-0 md:border-t-0 md:pl-8 md:border-l md:border-muji-line/80">
+                  ${renderSideHeader(right, 'B')}
+                </div>
+              </div>
+
+              ${renderCompareRow('量化指標對照', renderMetrics(left, right), renderMetrics(right, left))}
+              ${renderCompareRow('已確認客觀事實', `<p class="text-[13.5px] leading-[1.85] text-muji-ink">${escapeHtml(left.verified_facts)}</p>`, `<p class="text-[13.5px] leading-[1.85] text-muji-ink">${escapeHtml(right.verified_facts)}</p>`)}
+              ${renderCompareRow('AI 客觀影響統述', `<p class="text-[13.5px] leading-[1.85] text-muji-sub p-4 rounded-lg bg-muji-soft/80 border-l-2 border-muji-wood">${escapeHtml(left.objective_impact_summary)}</p>`, `<p class="text-[13.5px] leading-[1.85] text-muji-sub p-4 rounded-lg bg-muji-soft/80 border-l-2 border-muji-wood">${escapeHtml(right.objective_impact_summary)}</p>`)}
+              ${renderCompareRow('法案／政策進度', renderSideProgress(left), renderSideProgress(right))}
+              ${renderCompareRow('各方立場與主張', renderPositions(left), renderPositions(right))}
+              ${renderCompareRow('國際討論與各國現況', renderGlobalNotes(left), renderGlobalNotes(right))}
+              ${renderCompareRow('歷史時間軸脈絡', renderMiniTimeline(left), renderMiniTimeline(right))}
+            </div>
+          </section>
+        `;
+      }
+
+      // =========================================================================
+      // 收藏書籤專頁（不受訂閱隱藏限制，方便整理個人閱讀清單）
+      // =========================================================================
+      function renderBookmarksView(dataset) {
+        const queryTerms = normalizeTerms(state.searchQuery.split(/[\s,，、;；]+/));
+        let saved = dataset.all.filter(a => isBookmarked(a.news_id));
+        if (state.readFilter === 'unread') saved = saved.filter(a => !isRead(a.news_id));
+        if (state.readFilter === 'read') saved = saved.filter(a => isRead(a.news_id));
+        if (queryTerms.length) {
+          saved = saved.filter(a => {
+            const text = `${a.title} ${a.category} ${a.verified_facts} ${a.objective_impact_summary}`.toLowerCase();
+            return state.searchMode === 'all'
+              ? queryTerms.every(t => text.includes(t.toLowerCase()))
+              : queryTerms.some(t => text.includes(t.toLowerCase()));
+          });
+        }
+
+        const totalSaved = dataset.all.filter(a => isBookmarked(a.news_id)).length;
+        const headerHtml = `
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-muji-line pb-3">
+            <div class="space-y-1">
+              <h2 class="font-serif text-lg font-medium tracking-wider text-muji-ink">收藏書籤清單</h2>
+              <p class="text-xs text-muji-muted">共收藏 ${totalSaved} 則文章；點擊卡片右下角「收藏」即可新增或移除。</p>
+            </div>
+            ${totalSaved > 0 ? `<button type="button" id="inlineClearBookmarksBtn" class="px-3 py-1.5 text-xs rounded-lg border border-muji-line bg-muji-surface text-muji-red hover:bg-muji-redsoft transition-colors">${pendingConfirm.bookmarks ? '再點一次確認清空' : '清空書籤'}</button>` : ''}
+          </div>
+        `;
+
+        if (!saved.length) {
+          const msg = totalSaved === 0
+            ? '書籤裡目前還是空的。在閱讀新聞時點一下「收藏」，就能在這裡慢慢回看。'
+            : '目前的檢索或已讀篩選條件下沒有符合的收藏文章。';
+          return `
+            <section class="space-y-5">
+              ${headerHtml}
+              <div class="py-16 px-4 text-center bg-muji-surface border border-muji-line rounded-xl space-y-3">
+                <p class="font-serif text-sm text-muji-sub">${msg}</p>
+                <button type="button" data-view="overview" class="jump-overview-btn px-4 py-2 text-xs tracking-wider rounded-lg border border-muji-line text-muji-ink hover:border-muji-wood transition-colors">
+                  回到總覽瀏覽新聞
+                </button>
+              </div>
+            </section>
+          `;
+        }
+
+        return `
+          <section class="space-y-5">
+            ${headerHtml}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${saved.map(renderNewsCard).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderEmptyState(customMessage) {
+        return `
+          <div class="py-16 px-4 text-center bg-muji-surface border border-muji-line rounded-xl space-y-3">
+            <p class="font-serif text-sm text-muji-sub">${escapeHtml(customMessage || '目前篩選條件下無符合之新聞項目。')}</p>
+            <button
+              type="button"
+              id="emptyResetBtn"
+              class="px-4 py-2 text-xs tracking-wider rounded-lg border border-muji-line text-muji-ink hover:border-muji-wood transition-colors"
+            >
+              重設篩選並檢視全部新聞
+            </button>
+          </div>
+        `;
+      }
+
+      function renderTagBar(tagCatalog) {
+        const bar = document.getElementById('tagFilterBar');
+        const allActive = state.selectedTags.length === 0;
+        const allBtn = `
+          <button
+            type="button"
+            data-tag="__ALL__"
+            class="tag-chip px-3 py-1.5 text-xs rounded-full border transition-colors ${allActive ? 'bg-muji-ink text-muji-paper border-muji-ink' : 'bg-muji-surface text-muji-sub border-muji-line hover:border-muji-wood hover:text-muji-ink'}"
+          >
+            全部
+          </button>
+        `;
+
+        const chips = tagCatalog.map(t => {
+          const isSelected = state.selectedTags.includes(t.tag);
+          let cls = '';
+          if (isSelected) {
+            cls = t.isHot
+              ? 'bg-muji-red text-muji-paper border-muji-red'
+              : 'bg-muji-ink text-muji-paper border-muji-ink';
+          } else {
+            cls = t.isHot
+              ? 'bg-muji-redsoft text-muji-red border-muji-red/25 hover:border-muji-red/60'
+              : 'bg-muji-surface text-muji-sub border-muji-line hover:border-muji-wood hover:text-muji-ink';
+          }
+          const dot = t.isHot
+            ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-muji-paper' : 'bg-muji-red'}"></span>`
+            : '';
+          return `
+            <button
+              type="button"
+              data-tag="${escapeHtml(t.tag)}"
+              class="tag-chip inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-full border transition-colors ${cls}"
+            >
+              ${dot}
+              <span>${escapeHtml(t.tag)}</span>
+              <span class="opacity-65 tabular-nums text-[10px]">${t.count}</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.innerHTML = allBtn + chips;
+      }
+
+      function renderArticleModal(article) {
+        if (!article) return;
+        const fc = getFontClasses();
+        const fontFamilyCls = state.useSerif ? 'font-serif' : 'font-sans';
+        const regionLabel = article.region === 'taiwan' ? '臺灣新聞' : '國際新聞';
+
+        const tagsHtml = (article.tags || []).map(tag => {
+          const isHot = tag === HOT_TAG;
+          return isHot
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] rounded-full bg-muji-redsoft text-muji-red"><span class="w-1.5 h-1.5 rounded-full bg-muji-red"></span>${escapeHtml(tag)}</span>`
+            : `<span class="px-2.5 py-0.5 text-[11px] rounded-full bg-muji-soft text-muji-sub">${escapeHtml(tag)}</span>`;
+        }).join('');
+
+        const stakeholdersHtml = (article.stakeholder_positions || []).length
+          ? `<section class="space-y-4">
+               <h3 class="text-xs font-medium tracking-[0.2em] text-muji-muted border-b border-muji-line pb-2">各方立場與主張（${article.stakeholder_positions.length} 組）</h3>
+               <div class="grid grid-cols-1 gap-4">
+                 ${article.stakeholder_positions.map(p => `
+                   <div class="p-4 sm:p-5 rounded-lg bg-muji-paper/70 border border-muji-line/90 space-y-2">
+                     <div class="flex flex-wrap items-center justify-between gap-2">
+                       <div>
+                         <div class="text-sm font-medium text-muji-ink">${escapeHtml(p.actor)}</div>
+                         <div class="text-[11px] text-muji-muted">${escapeHtml(p.role_or_party)}</div>
+                       </div>
+                       <span class="px-2.5 py-0.5 text-[11px] rounded-full bg-muji-stone text-muji-sub">${escapeHtml(p.stance)}</span>
+                     </div>
+                     <p class="${fc.body} ${fontFamilyCls} text-muji-ink">${escapeHtml(p.core_argument)}</p>
+                     <p class="text-xs text-muji-sub leading-relaxed">主要依據：${escapeHtml(p.key_basis)}</p>
+                   </div>
+                 `).join('')}
+               </div>
+             </section>`
+          : '';
+
+        const discussionsHtml = (article.global_discussions || []).length
+          ? `<section class="space-y-3">
+               <h3 class="text-xs font-medium tracking-[0.2em] text-muji-muted border-b border-muji-line pb-2">國際間討論焦點</h3>
+               <ul class="space-y-2.5 ${fc.body} ${fontFamilyCls} text-muji-sub list-disc pl-5">
+                 ${article.global_discussions.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+               </ul>
+             </section>`
+          : '';
+
+        const comparisonsHtml = (article.international_comparisons || []).length
+          ? `<section class="space-y-3">
+               <h3 class="text-xs font-medium tracking-[0.2em] text-muji-muted border-b border-muji-line pb-2">其他國家／地區施行現況比較</h3>
+               <div class="overflow-x-auto border border-muji-line rounded-lg">
+                 <table class="w-full text-left border-collapse min-w-[520px]">
+                   <thead class="bg-muji-soft text-[11px] text-muji-sub tracking-wider">
+                     <tr>
+                       <th class="py-2.5 px-3.5 font-medium border-b border-muji-line w-[22%]">國家／地區</th>
+                       <th class="py-2.5 px-3.5 font-medium border-b border-muji-line w-[22%]">法規／政策狀態</th>
+                       <th class="py-2.5 px-3.5 font-medium border-b border-muji-line w-[34%]">關鍵規範</th>
+                       <th class="py-2.5 px-3.5 font-medium border-b border-muji-line w-[22%]">近期備註</th>
+                     </tr>
+                   </thead>
+                   <tbody class="divide-y divide-muji-line/80 text-xs text-muji-sub leading-relaxed bg-muji-surface">
+                     ${article.international_comparisons.map(c => `
+                       <tr>
+                         <td class="py-3 px-3.5 font-medium text-muji-ink align-top">${escapeHtml(c.country_or_region)}</td>
+                         <td class="py-3 px-3.5 align-top">${escapeHtml(c.legal_status)}</td>
+                         <td class="py-3 px-3.5 align-top">${escapeHtml(c.key_rules)}</td>
+                         <td class="py-3 px-3.5 align-top text-muji-muted">${escapeHtml(c.recent_note || '')}</td>
+                       </tr>
+                     `).join('')}
+                   </tbody>
+                 </table>
+               </div>
+             </section>`
+          : '';
+
+        let billProgressHtml = '';
+        if (article.bill_progress) {
+          const bp = article.bill_progress;
+          const steps = (bp.stages || []).map((st, idx) => {
+            const num = idx + 1;
+            const done = num < bp.stage_index;
+            const curr = num === bp.stage_index;
+            return `
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] ${done ? 'bg-muji-sage text-muji-paper' : (curr ? 'bg-muji-red text-muji-paper' : 'bg-muji-stone text-muji-muted')}">${done ? '✓' : num}</span>
+                <span class="${curr ? 'text-muji-ink font-medium' : 'text-muji-muted'}">${escapeHtml(st)}</span>
+              </div>
+            `;
+          }).join('<span class="hidden sm:inline-block w-3 h-px bg-muji-line"></span>');
+
+          billProgressHtml = `
+            <section class="p-5 rounded-lg bg-muji-soft border border-muji-line space-y-3">
+              <div class="text-xs font-medium tracking-[0.2em] text-muji-muted">法案／政策進度追蹤</div>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-medium text-muji-ink">${escapeHtml(bp.bill_name)}</h3>
+                <span class="text-xs text-muji-muted">${escapeHtml(bp.jurisdiction)}</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs text-muji-sub">
+                  <span>${escapeHtml(bp.current_stage)}</span>
+                  <span class="tabular-nums font-medium">${bp.progress_percent}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-muji-stone rounded-full overflow-hidden">
+                  <div class="h-full bg-muji-wood rounded-full" style="width:${Math.max(0, Math.min(100, bp.progress_percent))}%"></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">${steps}</div>
+              <p class="text-xs text-muji-muted">下一關鍵觀察指標：${escapeHtml(bp.next_milestone)}</p>
+            </section>
+          `;
+        }
+
+        const timelineHtml = (article.timeline_events || []).length
+          ? `<section class="space-y-4">
+               <h3 class="text-xs font-medium tracking-[0.2em] text-muji-muted border-b border-muji-line pb-2">歷史時間軸</h3>
+               <ol class="pt-1">
+                 ${article.timeline_events.map(ev => {
+                   const st = renderStatusBadgeText(ev.status);
+                   return `
+                     <li class="group relative pl-6 pb-5 last:pb-0">
+                       <span class="absolute left-[4px] top-2 bottom-0 w-px bg-muji-line group-last:hidden"></span>
+                       <span class="absolute left-0 top-1.5 w-2.5 h-2.5 rounded-full ${st.dot}"></span>
+                       <div class="flex flex-wrap items-baseline gap-2 text-xs">
+                         <span class="font-medium text-muji-ink tabular-nums">${escapeHtml(ev.date)}</span>
+                         <span class="${st.text} text-[11px]">${st.label}</span>
+                         <span class="text-muji-muted">· ${escapeHtml(ev.stage)}</span>
+                       </div>
+                       <div class="text-sm font-medium text-muji-ink mt-1">${escapeHtml(ev.title)}</div>
+                       <p class="text-xs sm:text-[13px] text-muji-sub leading-relaxed mt-0.5">${escapeHtml(ev.detail)}</p>
+                     </li>
+                   `;
+                 }).join('')}
+               </ol>
+             </section>`
+          : '';
+
+        const uncertaintyHtml = (article.uncertainty_notes || []).length
+          ? `<div class="space-y-1.5 text-xs text-muji-muted leading-relaxed">
+               <div class="font-medium text-muji-sub">待查證與資訊限制說明</div>
+               <ul class="list-disc pl-4 space-y-1">
+                 ${article.uncertainty_notes.map(u => `<li>${escapeHtml(u)}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+        const sourcesHtml = (article.sources || []).length
+          ? `<div class="space-y-1.5 text-xs text-muji-muted leading-relaxed">
+               <div class="font-medium text-muji-sub">參考來源</div>
+               <ul class="list-disc pl-4 space-y-1">
+                 ${article.sources.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+        const auditDetailsHtml = article.bias_audit
+          ? `<div class="p-4 rounded-lg bg-muji-paper/70 border border-muji-line/80 space-y-2 text-xs">
+               <div class="flex items-center justify-between">
+                 <span class="font-medium text-muji-sub">客觀性自動審查紀錄</span>
+                 <span class="tabular-nums font-medium ${article.bias_audit.objectivity_score >= 80 ? 'text-muji-sage' : 'text-muji-red'}">${article.bias_audit.objectivity_score} / 100 分</span>
+               </div>
+               <ul class="list-disc pl-4 space-y-1 text-muji-muted leading-relaxed">
+                 ${(article.bias_audit.audit_notes || []).map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+        // 閱讀完畢頁面下方呈現：相關新聞與延伸閱讀推薦（附一鍵左右比較）
+        const relatedItems = article.related_news_items || [];
+        const relatedSectionHtml = `
+          <section aria-label="相關新聞與延伸閱讀" class="pt-8 border-t border-muji-line space-y-4">
+            <div class="flex items-center justify-center gap-3 text-[11px] font-serif italic text-muji-muted tracking-[0.2em] pb-2">
+              <span class="w-8 h-px bg-muji-line"></span>
+              <span>本篇整理完畢</span>
+              <span class="w-8 h-px bg-muji-line"></span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-xs font-medium tracking-[0.2em] text-muji-ink">延伸閱讀｜相關新聞推薦</h3>
+              <span class="text-[11px] text-muji-muted">可點擊接續閱讀，或直接並排對照</span>
+            </div>
+            ${relatedItems.length
+              ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                   ${relatedItems.map(rel => {
+                     const reg = rel.region === 'taiwan' ? '臺灣' : '國際';
+                     return `
+                       <div class="p-4 rounded-lg bg-muji-paper border border-muji-line hover:border-muji-wood transition-colors flex flex-col justify-between gap-3">
+                         <button
+                           type="button"
+                           data-related-id="${escapeHtml(rel.news_id)}"
+                           class="related-article-btn text-left space-y-1.5 focus:outline-none"
+                         >
+                           <div class="flex items-center justify-between gap-2 text-[10px] text-muji-muted">
+                             <span>${reg}${rel.is_cross_region ? ' · 跨區域連動' : ''}</span>
+                             <span class="tabular-nums">${formatNumber(rel.effective_views)} 次</span>
+                           </div>
+                           <div class="font-serif text-sm font-medium text-muji-ink leading-snug hover:text-muji-red transition-colors">
+                             ${escapeHtml(rel.title)}
+                           </div>
+                           <div class="text-[11px] text-muji-muted leading-relaxed">
+                             ${escapeHtml((rel.relation_reasons || []).join('、'))}
+                           </div>
+                         </button>
+                         <div class="flex items-center justify-between pt-2 border-t border-muji-line/70 text-[11px]">
+                           <button
+                             type="button"
+                             data-compare-pair-left="${escapeHtml(article.news_id)}"
+                             data-compare-pair-right="${escapeHtml(rel.news_id)}"
+                             class="compare-pair-btn text-muji-wood hover:text-muji-red transition-colors"
+                           >
+                             ⇄ 與本篇左右比較
+                           </button>
+                           <button
+                             type="button"
+                             data-related-id="${escapeHtml(rel.news_id)}"
+                             class="related-article-btn text-muji-sub hover:text-muji-ink"
+                           >
+                             接續閱讀 →
+                           </button>
+                         </div>
+                       </div>
+                     `;
+                   }).join('')}
+                 </div>`
+              : `<p class="text-xs text-muji-muted">目前新聞庫中無符合關聯門檻之其他新聞。</p>`
+            }
+          </section>
+        `;
+
+        const bodyEl = document.getElementById('articleModalBody');
+        bodyEl.innerHTML = `
+          <header class="space-y-4 border-b border-muji-line pb-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-muji-muted tracking-wider">
+              <span class="font-medium text-muji-sub">${regionLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">${escapeHtml(article.published_date)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(article.category)}</span>
+              <span aria-hidden="true">·</span>
+              <span class="tabular-nums">ID：${escapeHtml(article.news_id)}</span>
+            </div>
+            <h2 class="${fc.title} ${fontFamilyCls} font-medium text-muji-ink leading-snug tracking-wide">
+              ${escapeHtml(article.title)}
+            </h2>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">${tagsHtml}</div>
+              <div class="flex items-center gap-3 text-xs text-muji-muted tabular-nums">
+                <span>點閱 ${formatNumber(article.effective_views)}（#${article.popularity_rank}）</span>
+                <span>影響 ${article.impact_score}</span>
+                <span>客觀 ${article.bias_audit.objectivity_score}</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- 已確認事實 -->
+          <section class="space-y-3">
+            <h3 class="text-xs font-medium tracking-[0.2em] text-muji-muted">已確認事實</h3>
+            <p class="${fc.body} ${fontFamilyCls} text-muji-ink">${escapeHtml(article.verified_facts)}</p>
+          </section>
+
+          <!-- AI 客觀影響統述 -->
+          <section class="p-5 sm:p-6 rounded-lg bg-muji-soft border-l-2 border-muji-wood space-y-2.5">
+            <h3 class="text-xs font-medium tracking-[0.2em] text-muji-wood">AI 客觀影響統述</h3>
+            <p class="${fc.body} ${fontFamilyCls} text-muji-ink">${escapeHtml(article.objective_impact_summary)}</p>
+          </section>
+
+          ${stakeholdersHtml}
+          ${discussionsHtml}
+          ${comparisonsHtml}
+          ${billProgressHtml}
+          ${timelineHtml}
+
+          <section class="space-y-4 pt-4 border-t border-muji-line/80">
+            ${uncertaintyHtml}
+            ${sourcesHtml}
+            ${auditDetailsHtml}
+          </section>
+
+          ${relatedSectionHtml}
+        `;
+      }
+
+      function renderSettingsContent(allCategories) {
+        const topicsBox = document.getElementById('subscribedTopicsList');
+        topicsBox.innerHTML = state.subscriptions.topics.length
+          ? state.subscriptions.topics.map(t => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-muji-ink text-muji-paper">
+                ${escapeHtml(t)}
+                <button type="button" data-remove-topic="${escapeHtml(t)}" class="opacity-75 hover:opacity-100" aria-label="移除 ${escapeHtml(t)}">✕</button>
+              </span>
+            `).join('')
+          : `<span class="text-xs text-muji-muted">尚未設定關注關鍵字</span>`;
+
+        const catBox = document.getElementById('subscribedCategoriesList');
+        catBox.innerHTML = allCategories.map(cat => {
+          const active = state.subscriptions.categories.includes(cat);
+          return `
+            <button
+              type="button"
+              data-toggle-cat="${escapeHtml(cat)}"
+              class="px-3 py-1.5 text-xs rounded-full border transition-colors ${active ? 'bg-muji-ink text-muji-paper border-muji-ink' : 'bg-muji-surface text-muji-sub border-muji-line hover:border-muji-wood'}"
+            >
+              ${active ? '✓ ' : ''}${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+
+        const exBox = document.getElementById('excludedKeywordsList');
+        exBox.innerHTML = state.subscriptions.exclusions.length
+          ? state.subscriptions.exclusions.map(ex => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full bg-muji-redsoft text-muji-red border border-muji-red/20">
+                ${escapeHtml(ex)}
+                <button type="button" data-remove-exclude="${escapeHtml(ex)}" class="opacity-75 hover:opacity-100" aria-label="移除排除 ${escapeHtml(ex)}">✕</button>
+              </span>
+            `).join('')
+          : `<span class="text-xs text-muji-muted">尚未設定排除關鍵字</span>`;
+
+        document.getElementById('onlySubscribedToggle').checked = state.onlySubscribed;
+      }
+
+      // =========================================================================
+      // 6. 主畫面更新控制器
+      // =========================================================================
+      function updateActiveControlsUI() {
+        applyTheme();
+
+        const activeNavClasses = ['bg-muji-surface', 'text-muji-ink', 'border-muji-line', 'font-medium'];
+        const inactiveNavClasses = ['text-muji-sub', 'border-transparent'];
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const active = btn.getAttribute('data-view') === state.view;
+          btn.classList.remove(...activeNavClasses, ...inactiveNavClasses);
+          btn.classList.add(...(active ? activeNavClasses : inactiveNavClasses));
+        });
+
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+          const active = btn.getAttribute('data-font-size') === state.fontSize;
+          btn.classList.toggle('bg-muji-stone', active);
+          btn.classList.toggle('text-muji-ink', active);
+          btn.classList.toggle('font-medium', active);
+          btn.classList.toggle('text-muji-muted', !active);
+        });
+
+        const mobileSizeLabel = { sm: '字級：小', md: '字級：中', lg: '字級：大' };
+        const mobileBtn = document.getElementById('mobileFontCycleBtn');
+        if (mobileBtn) mobileBtn.textContent = mobileSizeLabel[state.fontSize];
+
+        const serifBtn = document.getElementById('toggleSerifBtn');
+        if (serifBtn) serifBtn.textContent = state.useSerif ? '字體：明體' : '字體：黑體';
+
+        const readFilterEl = document.getElementById('readFilterSelect');
+        if (readFilterEl) readFilterEl.value = state.readFilter;
+
+        // 同步閱讀彈窗內的書籤與已讀狀態按鈕
+        if (state.activeArticleId) {
+          const bmBtn = document.getElementById('toggleArticleBookmarkBtn');
+          if (bmBtn) {
+            const bm = isBookmarked(state.activeArticleId);
+            bmBtn.innerHTML = `<span aria-hidden="true">${bm ? '★' : '☆'}</span><span>${bm ? '已收藏' : '收藏'}</span>`;
+            bmBtn.classList.toggle('text-muji-red', bm);
+            bmBtn.classList.toggle('bg-muji-redsoft', bm);
+            bmBtn.classList.toggle('border-muji-red/40', bm);
+            bmBtn.classList.toggle('text-muji-sub', !bm);
+            bmBtn.classList.toggle('bg-muji-surface', !bm);
+            bmBtn.classList.toggle('border-muji-line', !bm);
+          }
+          const rdBtn = document.getElementById('toggleArticleReadBtn');
+          if (rdBtn) {
+            const rd = isRead(state.activeArticleId);
+            rdBtn.textContent = rd ? '標為未讀' : '標為已讀';
+          }
+        }
+
+        const hasSub =
+          state.subscriptions.topics.length > 0 ||
+          state.subscriptions.categories.length > 0 ||
+          state.subscriptions.exclusions.length > 0 ||
+          state.onlySubscribed;
+        document.getElementById('subActiveDot').classList.toggle('hidden', !hasSub);
+
+        const restoreBtn = document.getElementById('restoreDefaultDataBtn');
+        if (restoreBtn) restoreBtn.classList.toggle('hidden', !state.isCustomDataset);
+
+        const clearBmBtn = document.getElementById('clearBookmarksBtn');
+        if (clearBmBtn) clearBmBtn.textContent = pendingConfirm.bookmarks ? '再點確認清空書籤' : '清空書籤';
+        const clearSubBtn = document.getElementById('clearSubsBtn');
+        if (clearSubBtn) clearSubBtn.textContent = pendingConfirm.subs ? '再點確認清空訂閱' : '清空訂閱';
+      }
+
+      function renderApp() {
+        const dataset = buildEnrichedDataset();
+        const { filtered, excludedCount, queryTerms } = filterAndSortArticles(dataset);
+
+        // 更新頂部靜謐資訊列與書籤／已讀統計
+        const twAll = filtered.filter(a => a.region === 'taiwan');
+        const intlAll = filtered.filter(a => a.region === 'international');
+        const totalRead = dataset.all.filter(a => isRead(a.news_id)).length;
+        const totalBookmarks = dataset.all.filter(a => isBookmarked(a.news_id)).length;
+        const avgObj = filtered.length
+          ? (filtered.reduce((s, a) => s + a.bias_audit.objectivity_score, 0) / filtered.length).toFixed(0)
+          : '-';
+        const avgImpact = filtered.length
+          ? (filtered.reduce((s, a) => s + Number(a.impact_score || 0), 0) / filtered.length).toFixed(1)
+          : '-';
+
+        document.getElementById('metaDate').textContent = state.meta.report_date || '2026-12-31';
+        document.getElementById('metaSourceMode').textContent = state.meta.source_label || '離線示範資料';
+        document.getElementById('metaCounts').textContent = `臺灣 ${twAll.length} 則 · 國際 ${intlAll.length} 則`;
+        document.getElementById('metaAvgObj').textContent = avgObj;
+        document.getElementById('metaAvgImpact').textContent = avgImpact;
+        document.getElementById('metaReadProgress').textContent = `${totalRead}/${dataset.all.length}`;
+        document.getElementById('metaHotThreshold').textContent = formatNumber(dataset.hotThreshold);
+        document.getElementById('footerSchedule').textContent =
+          `下次預計自動維護：${state.meta.next_scheduled_maintenance || '明日 07:00:00'}｜文青護眼紙質排版`;
+
+        ['navBookmarkCount', 'mobileNavBookmarkCount'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = totalBookmarks;
+          el.classList.toggle('hidden', totalBookmarks === 0);
+        });
+
+        renderTagBar(dataset.tagCatalog);
+        renderSettingsContent(dataset.allCategories);
+        updateActiveControlsUI();
+
+        // 在「專題比較」分頁隱藏清單篩選列，讓版面更寬敞安靜
+        const filterSec = document.getElementById('filterControlSection');
+        if (filterSec) filterSec.classList.toggle('hidden', state.view === 'compare');
+
+        // 篩選提示列
+        const notices = [];
+        if (queryTerms.length) notices.push(`檢索「${queryTerms.join('、')}」`);
+        if (state.selectedTags.length) notices.push(`標籤「${state.selectedTags.join('、')}」`);
+        if (state.readFilter === 'unread') notices.push('僅未讀');
+        if (state.readFilter === 'read') notices.push('僅已讀');
+        if (state.onlySubscribed && state.view !== 'bookmarks') notices.push('僅看符合訂閱');
+        if (excludedCount > 0 && state.view !== 'bookmarks') notices.push(`已自動排除 ${excludedCount} 則`);
+        const noticeEl = document.getElementById('activeFilterNotice');
+        if (notices.length > 0 && state.view !== 'compare') {
+          const countLabel = state.view === 'bookmarks' ? `收藏列表篩選中` : `共 ${filtered.length} 則`;
+          document.getElementById('activeFilterText').textContent = `目前顯示條件：${notices.join(' · ')}（${countLabel}）`;
+          noticeEl.classList.remove('hidden');
+        } else {
+          noticeEl.classList.add('hidden');
+        }
+
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.searchQuery);
+
+        // 渲染主區域
+        const container = document.getElementById('mainContentArea');
+        if (state.view === 'compare') {
+          container.innerHTML = renderCompareView(dataset);
+        } else if (state.view === 'bookmarks') {
+          container.innerHTML = renderBookmarksView(dataset);
+        } else if (state.view === 'timeline') {
+          container.innerHTML = renderTimelineTrackerView(filtered);
+        } else if (state.view === 'taiwan') {
+          container.innerHTML = `
+            <section class="space-y-5">
+              <div class="flex items-baseline justify-between border-b border-muji-line pb-3">
+                <h2 class="font-serif text-lg font-medium tracking-wider text-muji-ink">臺灣重大新聞</h2>
+                <span class="text-xs text-muji-muted tabular-nums">共 ${twAll.length} 則</span>
+              </div>
+              ${twAll.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">${twAll.map(renderNewsCard).join('')}</div>` : renderEmptyState()}
+            </section>
+          `;
+        } else if (state.view === 'international') {
+          container.innerHTML = `
+            <section class="space-y-5">
+              <div class="flex items-baseline justify-between border-b border-muji-line pb-3">
+                <h2 class="font-serif text-lg font-medium tracking-wider text-muji-ink">國際重大新聞</h2>
+                <span class="text-xs text-muji-muted tabular-nums">共 ${intlAll.length} 則</span>
+              </div>
+              ${intlAll.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">${intlAll.map(renderNewsCard).join('')}</div>` : renderEmptyState()}
+            </section>
+          `;
+        } else {
+          // 總覽：熱門排行 + 臺灣／國際並排雙欄
+          const showTrending = !queryTerms.length && !state.selectedTags.length && !state.onlySubscribed && state.readFilter === 'all';
+          const trendingHtml = showTrending ? renderTrendingStrip(dataset.trending) : '';
+          container.innerHTML = `
+            ${trendingHtml}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+              <section aria-label="臺灣重大新聞" class="space-y-5">
+                <div class="flex items-baseline justify-between border-b border-muji-ink/70 pb-2.5">
+                  <h2 class="font-serif text-base font-medium tracking-[0.16em] text-muji-ink">臺灣新聞</h2>
+                  <span class="text-xs text-muji-muted tabular-nums">${twAll.length} 則</span>
+                </div>
+                ${twAll.length ? `<div class="space-y-5">${twAll.map(renderNewsCard).join('')}</div>` : renderEmptyState()}
+              </section>
+
+              <section aria-label="國際重大新聞" class="space-y-5">
+                <div class="flex items-baseline justify-between border-b border-muji-ink/70 pb-2.5">
+                  <h2 class="font-serif text-base font-medium tracking-[0.16em] text-muji-ink">國際新聞</h2>
+                  <span class="text-xs text-muji-muted tabular-nums">${intlAll.length} 則</span>
+                </div>
+                ${intlAll.length ? `<div class="space-y-5">${intlAll.map(renderNewsCard).join('')}</div>` : renderEmptyState()}
+              </section>
+            </div>
+          `;
+        }
+
+        // 若單篇閱讀彈窗正開著，同步更新內容以保持字級／字體／點閱／書籤一致
+        if (state.activeArticleId) {
+          const active = dataset.all.find(a => a.news_id === state.activeArticleId);
+          if (active) renderArticleModal(active);
+        }
+      }
+
+      // =========================================================================
+      // 7. 互動動作與事件綁定
+      // =========================================================================
+      function openArticle(articleId) {
+        if (!articleId) return;
+        // 自動標記已讀並累加點閱數
+        if (!state.readIds.includes(articleId)) {
+          state.readIds = normalizeTerms([...state.readIds, articleId]);
+          saveReadIds();
+        }
+        state.extraViews[articleId] = Number(state.extraViews[articleId] || 0) + 1;
+        safeSaveStorage(STORAGE_KEYS.VIEWS, state.extraViews);
+        state.activeArticleId = articleId;
+
+        const modal = document.getElementById('articleModal');
+        modal.classList.remove('hidden');
+        renderApp();
+        modal.scrollTop = 0;
+        const bar = document.getElementById('articleReadProgress');
+        if (bar) bar.style.width = '0%';
+        syncBodyScrollLock();
+        showToast('已標記為已讀並累計點閱 +1');
+      }
+
+      function closeArticle() {
+        state.activeArticleId = null;
+        document.getElementById('articleModal').classList.add('hidden');
+        syncBodyScrollLock();
+      }
+
+      function saveSubscriptions() {
+        safeSaveStorage(STORAGE_KEYS.SUBS, state.subscriptions);
+      }
+
+      function savePrefs() {
+        safeSaveStorage(STORAGE_KEYS.PREFS, {
+          fontSize: state.fontSize,
+          useSerif: state.useSerif,
+          theme: state.theme,
+          onlySubscribed: state.onlySubscribed
+        });
+      }
+
+      function writeClipboardSafe(text, successMsg) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('複製失敗，請手動選取文字複製');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      function copyCurrentSummary() {
+        if (!state.activeArticleId) return;
+        const dataset = buildEnrichedDataset();
+        const item = dataset.all.find(a => a.news_id === state.activeArticleId);
+        if (!item) return;
+
+        const text = [
+          `【${item.region === 'taiwan' ? '臺灣' : '國際'}新聞】${item.title}`,
+          `日期：${item.published_date}｜客觀性：${item.bias_audit.objectivity_score} 分`,
+          `事實摘要：${item.verified_facts}`,
+          `AI 客觀影響統述：${item.objective_impact_summary}`
+        ].join('\n');
+        writeClipboardSafe(text, '已複製中性摘要至剪貼簿');
+      }
+
+      function copyComparisonSummary() {
+        const dataset = buildEnrichedDataset();
+        const left = dataset.all.find(a => a.news_id === state.compareLeftId);
+        const right = dataset.all.find(a => a.news_id === state.compareRightId);
+        if (!left || !right) return;
+        const overlap = computePairOverlap(left, right);
+        const text = [
+          `【專題左右比較】`,
+          `A（${left.region === 'taiwan' ? '臺灣' : '國際'}）：${left.title}｜影響 ${left.impact_score} / 客觀 ${left.bias_audit.objectivity_score}`,
+          `  影響統述：${left.objective_impact_summary}`,
+          `B（${right.region === 'taiwan' ? '臺灣' : '國際'}）：${right.title}｜影響 ${right.impact_score} / 客觀 ${right.bias_audit.objectivity_score}`,
+          `  影響統述：${right.objective_impact_summary}`,
+          `共同標籤：${overlap.sharedTags.join('、') || '無'}`
+        ].join('\n');
+        writeClipboardSafe(text, '已複製專題比較摘要至剪貼簿');
+      }
+
+      function handleJsonImport(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          try {
+            const parsed = JSON.parse(String(event.target.result || '{}'));
+            const tw = Array.isArray(parsed.taiwan_news) ? parsed.taiwan_news : [];
+            const intl = Array.isArray(parsed.international_news) ? parsed.international_news : [];
+            const combined = [...tw, ...intl];
+            if (!combined.length) {
+              showToast('JSON 內未找到 taiwan_news 或 international_news 資料');
+              return;
+            }
+            state.rawArticles = combined;
+            state.isCustomDataset = true;
+            state.meta = {
+              ...DEFAULT_DATASET_META,
+              ...(parsed.meta || {}),
+              source_label: `已匯入：${file.name}`
+            };
+            state.extraViews = {};
+            state.selectedTags = [];
+            state.activeArticleId = null;
+            document.getElementById('articleModal').classList.add('hidden');
+            syncBodyScrollLock();
+            renderApp();
+            showToast(`成功匯入 ${combined.length} 則新聞資料`);
+          } catch (err) {
+            showToast('檔案格式錯誤，請確認為 daily_news_data.json');
+          }
+        };
+        reader.onerror = function () {
+          showToast('讀取檔案失敗，請再試一次');
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function runBiasAuditDemoTool() {
+        const title = document.getElementById('auditTitleInput').value.trim();
+        const body = document.getElementById('auditBodyInput').value.trim();
+        const hasMulti = document.getElementById('auditHasMulti').checked;
+        const hasSource = document.getElementById('auditHasSource').checked;
+        const resBox = document.getElementById('auditResultBox');
+
+        if (!title && !body) {
+          showToast('請先輸入新聞標題或摘要段落');
+          return;
+        }
+        const result = auditText(title, [body], hasMulti ? 2 : 1, hasSource ? 1 : 0);
+        const flaggedHtml = result.flagged_terms.length
+          ? `<div class="space-y-1.5">
+               <div class="text-xs font-medium text-muji-red">偵測到的煽動／情緒詞彙：</div>
+               <ul class="space-y-1 text-xs text-muji-sub">
+                 ${result.flagged_terms.map(f => `<li>「${escapeHtml(f.term)}」 → 建議改為：「${escapeHtml(f.suggestion)}」</li>`).join('')}
+               </ul>
+             </div>`
+          : `<div class="text-xs text-muji-sage">未偵測到明顯煽動性詞彙。</div>`;
+
+        resBox.innerHTML = `
+          <div class="flex items-baseline justify-between border-b border-muji-line pb-2">
+            <span class="text-xs text-muji-sub">客觀性審查評分</span>
+            <span class="text-xl font-medium tabular-nums ${result.objectivity_score >= 80 ? 'text-muji-sage' : 'text-muji-red'}">${result.objectivity_score} / 100</span>
+          </div>
+          ${flaggedHtml}
+          <ul class="list-disc pl-4 space-y-1 text-xs text-muji-muted leading-relaxed">
+            ${result.audit_notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}
+          </ul>
+        `;
+        resBox.classList.remove('hidden');
+      }
+
+      function resetAllFilters() {
+        state.searchQuery = '';
+        state.selectedTags = [];
+        state.readFilter = 'all';
+        state.onlySubscribed = false;
+        state.sortBy = 'impact';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('readFilterSelect').value = 'all';
+        document.getElementById('sortBySelect').value = 'impact';
+        savePrefs();
+        renderApp();
+      }
+
+      function armInlineConfirm(key, onConfirmed) {
+        if (pendingConfirm[key]) {
+          pendingConfirm[key] = false;
+          if (confirmResetTimer) clearTimeout(confirmResetTimer);
+          onConfirmed();
+          return;
+        }
+        pendingConfirm.bookmarks = false;
+        pendingConfirm.subs = false;
+        pendingConfirm[key] = true;
+        renderApp();
+        showToast('為避免誤刪，請在 4 秒內再點一次確認');
+        if (confirmResetTimer) clearTimeout(confirmResetTimer);
+        confirmResetTimer = setTimeout(() => {
+          pendingConfirm.bookmarks = false;
+          pendingConfirm.subs = false;
+          renderApp();
+        }, 4000);
+      }
+
+      function bindEvents() {
+        // 品牌回首頁
+        document.getElementById('brandHomeBtn').addEventListener('click', () => {
+          state.view = 'overview';
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 頁籤切換
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.view = btn.getAttribute('data-view');
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // 護眼閱讀主題切換（日紙 → 護眼茶宣 → 夜燈深色）
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const order = ['paper', 'sepia', 'dark'];
+          state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          savePrefs();
+          applyTheme();
+          const msgMap = { paper: '已切換：日紙模式', sepia: '已切換：護眼茶宣模式', dark: '已切換：夜燈深色模式' };
+          showToast(msgMap[state.theme]);
+        });
+
+        document.querySelectorAll('.theme-option-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.theme = btn.getAttribute('data-theme-option');
+            savePrefs();
+            applyTheme();
+          });
+        });
+
+        // 字級切換
+        document.querySelectorAll('.font-size-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.fontSize = btn.getAttribute('data-font-size');
+            savePrefs();
+            renderApp();
+          });
+        });
+
+        document.getElementById('mobileFontCycleBtn').addEventListener('click', () => {
+          const order = ['sm', 'md', 'lg'];
+          state.fontSize = order[(order.indexOf(state.fontSize) + 1) % order.length];
+          savePrefs();
+          renderApp();
+          showToast(`已切換字級：${state.fontSize === 'sm' ? '小' : state.fontSize === 'lg' ? '大' : '中'}`);
+        });
+
+        document.getElementById('toggleSerifBtn').addEventListener('click', () => {
+          state.useSerif = !state.useSerif;
+          savePrefs();
+          renderApp();
+        });
+
+        // 檢索、已讀篩選與排序
+        document.getElementById('searchInput').addEventListener('input', e => {
+          state.searchQuery = e.target.value;
+          renderApp();
+        });
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+          state.searchQuery = '';
+          document.getElementById('searchInput').value = '';
+          renderApp();
+        });
+        document.getElementById('searchFieldsSelect').addEventListener('change', e => {
+          state.searchFields = e.target.value;
+          renderApp();
+        });
+        document.getElementById('searchModeSelect').addEventListener('change', e => {
+          state.searchMode = e.target.value;
+          renderApp();
+        });
+        document.getElementById('readFilterSelect').addEventListener('change', e => {
+          state.readFilter = e.target.value;
+          renderApp();
+        });
+        document.getElementById('sortBySelect').addEventListener('change', e => {
+          state.sortBy = e.target.value;
+          renderApp();
+        });
+
+        document.getElementById('resetAllFiltersBtn').addEventListener('click', resetAllFilters);
+
+        // 標籤篩選點擊（事件委派）
+        document.getElementById('tagFilterBar').addEventListener('click', e => {
+          const btn = e.target.closest('.tag-chip');
+          if (!btn) return;
+          const tag = btn.getAttribute('data-tag');
+          if (tag === '__ALL__') {
+            state.selectedTags = [];
+          } else if (state.selectedTags.includes(tag)) {
+            state.selectedTags = state.selectedTags.filter(t => t !== tag);
+          } else {
+            state.selectedTags = [tag];
+          }
+          renderApp();
+        });
+
+        // 主畫面事件委派（開啟文章 / 書籤 / 比較 / 清空書籤 / 回到總覽）
+        const mainArea = document.getElementById('mainContentArea');
+        mainArea.addEventListener('click', e => {
+          if (e.target.closest('#emptyResetBtn')) {
+            resetAllFilters();
+            return;
+          }
+          if (e.target.closest('.jump-overview-btn')) {
+            state.view = 'overview';
+            renderApp();
+            return;
+          }
+          if (e.target.closest('#inlineClearBookmarksBtn')) {
+            armInlineConfirm('bookmarks', () => {
+              state.bookmarks = [];
+              saveBookmarks();
+              renderApp();
+              showToast('已清空所有收藏書籤');
+            });
+            return;
+          }
+          if (e.target.closest('#swapCompareBtn')) {
+            const tmp = state.compareLeftId;
+            state.compareLeftId = state.compareRightId;
+            state.compareRightId = tmp;
+            renderApp();
+            return;
+          }
+          if (e.target.closest('#presetSurrogacyCompareBtn')) {
+            state.compareLeftId = 'TW-20261230-001';
+            state.compareRightId = 'INT-20261210-003';
+            renderApp();
+            showToast('已切換至臺喬代理孕母對照');
+            return;
+          }
+          if (e.target.closest('#copyCompareBtn')) {
+            copyComparisonSummary();
+            return;
+          }
+          const bmBtn = e.target.closest('[data-bookmark-id]');
+          if (bmBtn) {
+            e.stopPropagation();
+            toggleBookmark(bmBtn.getAttribute('data-bookmark-id'));
+            return;
+          }
+          const cmpBtn = e.target.closest('[data-compare-left]');
+          if (cmpBtn) {
+            e.stopPropagation();
+            openCompareWith(
+              cmpBtn.getAttribute('data-compare-left'),
+              cmpBtn.getAttribute('data-compare-right')
+            );
+            return;
+          }
+          const openBtn = e.target.closest('[data-open-article]');
+          if (openBtn) {
+            openArticle(openBtn.getAttribute('data-open-article'));
+          }
+        });
+
+        mainArea.addEventListener('change', e => {
+          if (e.target.id === 'compareLeftSelect') {
+            state.compareLeftId = e.target.value;
+            renderApp();
+          } else if (e.target.id === 'compareRightSelect') {
+            state.compareRightId = e.target.value;
+            renderApp();
+          }
+        });
+
+        // 閱讀頁面彈窗控制與進度條追蹤
+        const articleModal = document.getElementById('articleModal');
+        articleModal.addEventListener('scroll', () => {
+          const bar = document.getElementById('articleReadProgress');
+          if (!bar) return;
+          const scrollable = articleModal.scrollHeight - articleModal.clientHeight;
+          const pct = scrollable > 0 ? Math.min(100, Math.max(0, (articleModal.scrollTop / scrollable) * 100)) : 100;
+          bar.style.width = `${pct.toFixed(1)}%`;
+        });
+
+        document.getElementById('closeArticleBtn').addEventListener('click', closeArticle);
+        document.getElementById('copySummaryBtn').addEventListener('click', copyCurrentSummary);
+        document.getElementById('toggleArticleBookmarkBtn').addEventListener('click', () => {
+          toggleBookmark(state.activeArticleId);
+        });
+        document.getElementById('toggleArticleReadBtn').addEventListener('click', () => {
+          toggleReadStatus(state.activeArticleId);
+        });
+        document.getElementById('compareFromArticleBtn').addEventListener('click', () => {
+          const dataset = buildEnrichedDataset();
+          const current = dataset.all.find(a => a.news_id === state.activeArticleId);
+          const suggested = current && current.related_news_items && current.related_news_items[0]
+            ? current.related_news_items[0].news_id
+            : '';
+          openCompareWith(state.activeArticleId, suggested);
+        });
+        articleModal.addEventListener('click', e => {
+          if (e.target.id === 'articleModal') closeArticle();
+        });
+        document.getElementById('articleModalBody').addEventListener('click', e => {
+          const cmpPair = e.target.closest('.compare-pair-btn');
+          if (cmpPair) {
+            openCompareWith(
+              cmpPair.getAttribute('data-compare-pair-left'),
+              cmpPair.getAttribute('data-compare-pair-right')
+            );
+            return;
+          }
+          const relBtn = e.target.closest('.related-article-btn');
+          if (relBtn) openArticle(relBtn.getAttribute('data-related-id'));
+        });
+
+        // 頁尾快速比較
+        document.getElementById('footerCompareBtn').addEventListener('click', () => {
+          state.view = 'compare';
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 設定與訂閱彈窗
+        const openSettings = () => {
+          document.getElementById('settingsModal').classList.remove('hidden');
+          syncBodyScrollLock();
+        };
+        const closeSettings = () => {
+          document.getElementById('settingsModal').classList.add('hidden');
+          syncBodyScrollLock();
+        };
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+        document.getElementById('footerOpenSettingsBtn').addEventListener('click', openSettings);
+        document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+        document.getElementById('settingsModal').addEventListener('click', e => {
+          const removeTopicBtn = e.target.closest('[data-remove-topic]');
+          if (removeTopicBtn) {
+            const target = removeTopicBtn.getAttribute('data-remove-topic');
+            state.subscriptions.topics = state.subscriptions.topics.filter(t => t !== target);
+            saveSubscriptions();
+            renderApp();
+            return;
+          }
+          const toggleCatBtn = e.target.closest('[data-toggle-cat]');
+          if (toggleCatBtn) {
+            const cat = toggleCatBtn.getAttribute('data-toggle-cat');
+            if (state.subscriptions.categories.includes(cat)) {
+              state.subscriptions.categories = state.subscriptions.categories.filter(c => c !== cat);
+            } else {
+              state.subscriptions.categories = normalizeTerms([...state.subscriptions.categories, cat]);
+            }
+            saveSubscriptions();
+            renderApp();
+            return;
+          }
+          const removeExcludeBtn = e.target.closest('[data-remove-exclude]');
+          if (removeExcludeBtn) {
+            const target = removeExcludeBtn.getAttribute('data-remove-exclude');
+            state.subscriptions.exclusions = state.subscriptions.exclusions.filter(x => x !== target);
+            saveSubscriptions();
+            renderApp();
+          }
+        });
+
+        document.getElementById('restoreDefaultDataBtn').addEventListener('click', () => {
+          state.rawArticles = cloneArticles(DEFAULT_ARTICLES);
+          state.meta = { ...DEFAULT_DATASET_META };
+          state.isCustomDataset = false;
+          state.compareLeftId = 'TW-20261230-001';
+          state.compareRightId = 'INT-20261210-003';
+          state.selectedTags = [];
+          renderApp();
+          showToast('已還原內建示範資料');
+        });
+
+        document.getElementById('resetViewsBtn').addEventListener('click', () => {
+          state.extraViews = {};
+          safeSaveStorage(STORAGE_KEYS.VIEWS, {});
+          renderApp();
+          showToast('已重設點閱紀錄');
+        });
+
+        document.getElementById('resetReadBtn').addEventListener('click', () => {
+          state.readIds = [];
+          saveReadIds();
+          renderApp();
+          showToast('已重設所有已讀標記');
+        });
+
+        document.getElementById('clearBookmarksBtn').addEventListener('click', () => {
+          armInlineConfirm('bookmarks', () => {
+            state.bookmarks = [];
+            saveBookmarks();
+            renderApp();
+            showToast('已清空所有收藏書籤');
+          });
+        });
+
+        document.getElementById('clearSubsBtn').addEventListener('click', () => {
+          armInlineConfirm('subs', () => {
+            state.subscriptions = { topics: [], categories: [], exclusions: [] };
+            state.onlySubscribed = false;
+            saveSubscriptions();
+            savePrefs();
+            renderApp();
+            showToast('已清空所有訂閱與排除設定');
+          });
+        });
+
+        // JSON 匯入
+        document.getElementById('footerImportInput').addEventListener('change', e => {
+          handleJsonImport(e.target.files[0]);
+          e.target.value = '';
+        });
+        document.getElementById('settingsImportInput').addEventListener('change', e => {
+          handleJsonImport(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        // 煽動語氣審查工具彈窗
+        const openAudit = () => {
+          document.getElementById('auditModal').classList.remove('hidden');
+          syncBodyScrollLock();
+        };
+        const closeAudit = () => {
+          document.getElementById('auditModal').classList.add('hidden');
+          syncBodyScrollLock();
+        };
+        document.getElementById('openAuditBtn').addEventListener('click', openAudit);
+        const mobileAuditBtn = document.getElementById('mobileAuditBtn');
+        if (mobileAuditBtn) mobileAuditBtn.addEventListener('click', openAudit);
+        document.getElementById('closeAuditBtn').addEventListener('click', closeAudit);
+        document.getElementById('auditModal').addEventListener('click', e => {
+          if (e.target.id === 'auditModal') closeAudit();
+        });
+        document.getElementById('runAuditBtn').addEventListener('click', runBiasAuditDemoTool);
+        document.getElementById('loadBiasSampleBtn').addEventListener('click', () => {
+          document.getElementById('auditTitleInput').value = '震撼彈！某陣營強硬硬幹法案，對方怒轟黑箱網全炸鍋！！';
+          document.getElementById('auditBodyInput').value = '在野陣營痛批執政黨荒謬無恥，現場直接打臉官員並掀起大暴走。';
+          document.getElementById('auditHasMulti').checked = false;
+          document.getElementById('auditHasSource').checked = false;
+          runBiasAuditDemoTool();
+        });
+
+        // ESC 鍵關閉彈窗
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            if (!document.getElementById('articleModal').classList.contains('hidden')) closeArticle();
+            else if (!document.getElementById('settingsModal').classList.contains('hidden')) closeSettings();
+            else if (!document.getElementById('auditModal').classList.contains('hidden')) closeAudit();
+          }
+        });
+      }
+
+      // 初始化啟動
+      loadPersistedState();
+      applyTheme();
+      bindEvents();
+      renderApp();
+    })();
+  </script>
+</body>
+</html>
